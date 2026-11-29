@@ -1,0 +1,12 @@
+even6_math_local.cpp
+n=4 graphs=44 oriented edges=216 triangles=8 tight vertices=20 triangular vertices with holes=4 graphs with multiple triangles=0
+n=5 graphs=322 oriented edges=2270 triangles=65 tight vertices=135 triangular vertices with holes=60 graphs with multiple triangles=0
+n=6 graphs=3166 oriented edges=30276 triangles=692 tight vertices=1182 triangular vertices with holes=894 graphs with multiple triangles=17
+n=7 graphs=41295 oriented edges=514248 triangles=9359 tight vertices=13237 triangular vertices with holes=14840 graphs with multiple triangles=434
+n=8 graphs=711684 oriented edges=11221616 triangles=159840 tight vertices=188392 triangular vertices with holes=291128 graphs with multiple triangles=9624
+even6_zero.cpp
+m=2 profiles=10 maximal blue-contact configurations=378 including ell=0 cases=6; all have a literal cyclic red target.
+m=3 profiles=35 maximal blue-contact configurations=1034577 including ell=0 cases=15; all have a literal cyclic red target.
+Boundary tests: q=2m-1, m=2..12, all 33 equal/mixed two-path examples passed.
+even6_zero_interval.cpp
+m=2,q=4,|M|=10: 44543 binary search nodes; 22240 admissible labeled M colorings. All verified. Chosen chain-cover tallies ell=0,1,2,3: 21807 413 20 0

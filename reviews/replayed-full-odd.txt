@@ -1,0 +1,38 @@
+Running final_odd_letters
+PASS word lengths 0..9: 349525 words; 808 adversarial cases; 32760 sweep-order checks; 5961 full-depth checks; max 132 sweeps including final.
+Surplus histogram 0..4: 38336 256432 31212 23188 357
+Running final_odd_direct
+n=0 searched 1 words with 1 admissible two-nest edge sets of size 0
+n=1 searched 4 words with 1 admissible two-nest edge sets of size 0
+n=2 searched 16 words with 1 admissible two-nest edge sets of size 0
+n=3 searched 64 words with 1 admissible two-nest edge sets of size 0
+n=4 searched 256 words with 1 admissible two-nest edge sets of size 0
+n=5 searched 1024 words with 10 admissible two-nest edge sets of size 1
+n=6 searched 4096 words with 15 admissible two-nest edge sets of size 1
+n=7 searched 16384 words with 105 admissible two-nest edge sets of size 2
+n=8 searched 65536 words with 210 admissible two-nest edge sets of size 2
+n=9 searched 262144 words with 1176 admissible two-nest edge sets of size 3
+n=10 searched 1048576 words with 2940 admissible two-nest edge sets of size 3
+n=11 searched 4194304 words with 13860 admissible two-nest edge sets of size 4
+PASS direct two-nest existence, 5592405 words total
+Running final_odd_mp4
+n admissible ordered-blue-edges triangle-orientations tail-degree-one min-H minimizers n=3H+3
+2 2 2 0 2 0 1 0
+3 8 24 6 12 0 1 1
+4 44 216 48 80 1 16 0
+5 322 2270 390 670 2 322 0
+6 3166 30276 4152 7032 2 630 0
+7 41295 514248 56154 93058 2 183 0
+8 711684 11221616 959040 1563016 2 21 0
+9 16273912 318413160 20949966 33606828 2 1 1
+5 00111222222223333 33332222222211100
+7 00111123333333334444444 44444333333333322221100
+9 00112233333445555555555555555 55555555543333333333333221100
+k 1 monotone-half pairs 36 minimum depth 1
+k 3 monotone-half pairs 441 minimum depth 3
+k 5 monotone-half pairs 2025 minimum depth 5
+k 7 monotone-half pairs 6084 minimum depth 7
+k 9 monotone-half pairs 14400 minimum depth 9
+isl-0.27-GMP : empty integer complement of 14 supports
+Unbalanced word and change of depth under sorting verified.
+All selected checks passed.

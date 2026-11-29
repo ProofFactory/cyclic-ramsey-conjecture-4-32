@@ -1,0 +1,146 @@
+\subsection{Even matching size and four path vertices}\label{sec:four-uniform}
+\begin{theorem}\label{thm:even-four-final}
+For every even $k=2m\ge4$, $\Rc(\NM_{2k},\MP_4)=3k-1$.
+\end{theorem}
+
+Assume for contradiction that a coloring on $n=3k-1=6m-1$ vertices
+has no red cyclic $k$-nest and no blue cyclic four-path. The endpoint-sum
+bound in Section~\ref{sec:odd-four} gives mean blue degree at least
+$n-1-2(k-1)=k$. Two linear red nests in disjoint arcs have total size at
+most $k-1$. A red chord $e$ with linear red nests of sizes $r,s$ on
+its two open arcs gives a cyclic red nest of size $r+s+1$. The
+successive endpoint labels are $eUU^ReVV^R$. Starting at $U^R$
+gives $(U^ReV)(U^ReV)^R$, with the same identity for an empty side.
+
+The blue triangles are vertex-disjoint. Indeed, among the neighbors of
+a vertex in clockwise order after it, only the first and last can form
+a blue pair, by Lemma~\ref{lem:near}. On a blue edge $uv$ with
+neither endpoint in a blue triangle, the \emph{entire} neighborhoods
+are red cliques in disjoint arcs. In the proof of
+Lemma~\ref{lem:near}, the only possible blue pair within a neighborhood
+would make a triangle, as would the only exception to disjointness of
+the two arcs assigned to the neighborhoods. If an endpoint has degree
+one its singleton neighborhood also suffices. Consequently
+\begin{equation}\label{eq:outside-edge}
+ \left\lfloor\frac{d(u)}2\right\rfloor+
+ \left\lfloor\frac{d(v)}2\right\rfloor\le k-1,
+ \qquad d(u)+d(v)\le2k .
+\end{equation}
+For the second inequality, an integer degree sum at least $2k+1$ has
+sum of half-degree floors at least $k$. If there were no blue triangle,
+the mean endpoint degree sum over blue edges would be
+$\sum d(v)^2/|E_B|\ge2\bar d\ge2k$. Equality throughout would force
+every degree to equal $k$. On any blue edge the first inequality
+in~\eqref{eq:outside-edge} then fails because $k$ is even. At least
+one blue triangle exists.
+
+\begin{lemma}\label{lem:triangle-holes}
+For every blue triangle, at least three exterior vertices have no blue
+neighbor on the triangle.
+\end{lemma}
+\begin{proof}
+The open gaps of a triangle are the three open arcs between its
+consecutive vertices. Each gap vertex is red to both bounding vertices:
+either blue edge, together with the other two sides of the triangle,
+would make three blue perimeter edges on four vertices. Thus its only
+possible blue neighbor on the triangle is the opposite vertex.
+Furthermore, any blue edge within a gap has both ends missing this
+last neighbor too. The bounding vertices are the extreme neighbors
+of the opposite vertex, and every interior point of their span is red
+to every distinct neighbor in that span by Lemma~\ref{lem:near}.
+
+We prove that the three gaps together contain at least two distinct
+internal blue edges, which gives the assertion. Suppose there is at most
+one, say $uv$ if present. To each open gap adjoin its preceding boundary
+vertex, giving a partition into three consecutive blocks. Using all
+succeeding boundary vertices instead gives the same three sizes
+$s_1,s_2,s_3$. In at least one of these two partitions all three blocks
+contain linear red nests of orders $\lfloor s_i/2\rfloor$. Only the
+block containing $uv$ could fail. If it has odd size, discard $u$ and
+pair the remaining red clique in reverse order. If it has even size,
+its reverse pairing fails only if it pairs $u$ with $v$. Switching
+from the preceding to the succeeding boundary shifts both block
+extremes one place, changing their sum by two in a linear lift of
+this gap. Thus $u,v$ cannot be paired in both blocks.
+
+Write $p_i=\lfloor s_i/2\rfloor$. Every two $p_i$ sum to at most
+$2m-1$, so $\sum p_i\le3m-2$. Since $\sum s_i=6m-1$, this requires
+all three $s_i$ odd and $\sum p_i=3m-2$. Subtracting a pairwise bound
+shows $p_i\ge m-1$ for each $i$. The three open gaps therefore have
+sizes $2m,2m-2,2m-2$ in some order.
+
+Whenever the three open arcs of a triple have these sizes and their
+full reverse pairings are red, the triple is blue. Each of its three
+chords has a linear red $m$-nest on one side and an $(m-1)$-nest on
+the other, using two different gaps. A red chord would complete a
+cyclic $2m$-nest.
+
+Start with the given blue triangle. If its gaps are red cliques, shift
+all three vertices one position clockwise. Each new open gap loses
+one vertex and gains its old right boundary, red to the old gap.
+Thus its full reverse pairing remains red. The new triple is blue,
+and the same reasoning forces every translate to be blue. Their union
+is the whole circle, whereas distinct blue triangles are disjoint and
+$3\nmid n$.
+
+If $uv$ is present, lift its gap to a linear interval. Shift in the
+direction that moves the midpoint of the two gap boundaries away from
+the midpoint of $uv$, choosing either direction on equality. After
+each positive number of steps for which the two vertices remain in
+the moving gap, the midpoints differ. Its full reverse pairing
+therefore avoids $uv$. At a step from a blue triangle, the entering
+boundary is red to the old interior, so every internal blue edge in a
+new gap must have been internal to the same old gap. All three reverse
+pairings after the step are red and the new triangle is blue. In
+finitely many steps an endpoint of $uv$ leaves the moving gap; no
+internal blue edge remains. This is the red-clique case already
+excluded.
+\end{proof}
+
+\paragraph{A shift with the exceptional edge on the initial mirror.}
+For $k=4$ put the three boundary vertices at $0,5,8$ on the
+$11$-cycle. If $\{2,3\}$ is the sole blue edge internal to a gap, the
+initial reverse pairing of $1,2,3,4$ uses it. After one clockwise
+shift the pairing of $2,3,4,5$ uses $\{2,5\}$ and $\{3,4\}$, both red.
+After the next shift vertex 2 is a boundary and $\{2,3\}$ has left the
+gap. This illustrates why the induction starts with the known blue
+triangle and first tests the reverse pairings \emph{after} a shift.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:even-four-final}]
+Let $t\ge1$ be the number of blue triangles, $T$ the union of their
+vertices, and $U=V\setminus T$. Set $y=k-t\ge1$, so $|U|=3y-1$.
+For each triangle an exterior vertex can attach in blue to at most one
+of its vertices. Let $B$ count all pairs consisting of a triangle and
+an exterior vertex missing its possible attachment. Then $B\ge3t$ by
+Lemma~\ref{lem:triangle-holes}. The sum of the blue degrees of the three
+vertices of one triangle is $n+3$ minus its missed attachments,
+counting six incidences on its own edges. Summing over triangles and
+using mean degree at least $k$ gives
+\begin{equation}\label{eq:excess-total}
+ X:=\sum_{u\in U}(d(u)-k)\ \ge\ B-2t\ \ge\ B/3>0 .
+\end{equation}
+For $u\in U$ put $x_u=d(u)-k$ and $\delta_u=t-|N(u)\cap T|$.
+Then $d_U(u)=y+x_u+\delta_u$, and $h=\sum_{u\in U}\delta_u\le B$.
+
+Write $a=\max_{u\in U}x_u>0$. A vertex attaining $a$ has at least
+$y+a$ neighbors in $U$, each with $x_v\le-a$ by
+\eqref{eq:outside-edge}. Bounding every other $x_v$ by $a$ gives
+\[
+             0<X\le a\bigl(3y-1-2(y+a)\bigr)=a(y-1-2a).
+\]
+In particular $c=a/(y+a)<1/3$.
+
+Each $u$ of positive $x_u$ sends $x_u/(y+x_u)$ units to each of its
+neighbors in $U$. It sends at least $x_u$ in total. Only vertices of
+negative $x$ receive anything. At one such vertex with $x=-z$, a
+sender has excess at most $r=\min(a,z)$, again by
+\eqref{eq:outside-edge}. Each payment is at most $w=r/(y+r)$.
+There are at most $y-z+\delta_u$ payments. Since $wy\le r\le z$
+and $w\le c$, this vertex receives at most
+\[
+             w(y-z+\delta_u)\le z+c\delta_u .
+\]
+Summing and subtracting the total negative deficit gives
+$X\le ch\le cB<B/3$. This contradicts~\eqref{eq:excess-total}.
+The even lower construction supplies the matching lower bound.
+\end{proof}

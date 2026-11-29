@@ -1,0 +1,35 @@
+\section{Even matchings and the path-order threshold}\label{sec:even-tail}
+Fix $m\ge3$, $k=2m$, $d=2m-1$, $q=b-1$ and $n=dq+2$. Throughout this section suppose a coloring at this order avoids both targets. Call a clockwise interval \emph{shallow} if its linear red nesting depth is at most $m-1$. All orders on an interval start at its indicated first vertex. A pair of disjoint intervals cannot both contain linear red $m$-nests, since the nests combine into a cyclic $2m$-nest. A blue path starting at the end of the numbering and finishing near the beginning is valid whenever its list stays within one clockwise turn.
+
+
+\subsection{Sliding a half-circle}
+\begin{lemma}\label{lem:balanced-even}
+There are two disjoint shallow clockwise intervals with sizes $\lfloor(n-1)/2\rfloor$ and $\lceil(n-1)/2\rceil$.
+\end{lemma}
+\begin{proof}
+Put $h=\lceil n/2\rceil$ and slide the interval $I_i=[i,i+h-1]$ once around the circle, with indices modulo $n$. If some $I_i$ has depth at least $m$ and $I_{i+1}$ is shallow, the complement of $I_i$ is shallow. The interval $I_i$ without $i$ is contained in $I_{i+1}$ and is shallow too. The two sizes are $n-h,h-1$. If every $I_i$ is shallow, take any disjoint intervals of these sizes. Otherwise every $I_i$ has depth at least $m$. At even order this would give two disjoint $m$-nests. At odd order every $(n-1)/2$-interval is the complement of an $I_i$ and is shallow, as required.
+\end{proof}
+
+
+\input{even-path-orders}
+\input{odd-path-orders}
+\input{five-uniform}
+\begin{corollary}\label{cor:complete-six}
+For every $b\ge3$, $\Rc(\NM_{12},\MP_b)=5(b-1)+2$.
+\end{corollary}
+\begin{proof}
+Ba\v{s}i\'c et al.\ give 12 and 17 at $b=3,4$.
+Theorem~\ref{thm:all-five} and Corollary~\ref{cor:all-long-paths}
+cover every $b\ge5$.
+\end{proof}
+\input{five}
+\input{four-cells}
+
+\input{anchor-gluing}
+\input{two-direction}
+\input{trimmed-bands}
+\input{eight}
+\input{nine}
+\input{seven}
+\input{height-two}
+\input{critical-cycles}

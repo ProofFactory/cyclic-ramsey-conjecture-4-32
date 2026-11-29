@@ -1,0 +1,37 @@
+\subsection{All even path orders from six onward}\label{sec:even-path-orders}
+
+\begin{lemma}\label{lem:ordered-early-witnesses}
+Let $d=2m-1$ and $F\ge3$. In an ordered coloring on
+$d(F-1)+m$ vertices with no linear red $m$-nest, the first $d$
+vertices include $m$ starts of increasing blue $F$-paths and the
+last $d$ include $m$ ends of such paths. The two blocks are disjoint.
+\end{lemma}
+\begin{proof}
+After the first $d$ vertices the suffix has $d(F-2)+m$ vertices.
+Those whose starting rank within this suffix is at most $F-2$ are
+in $F-2$ red cliques of size at most $d$. Thus at least $m$ vertices
+of the suffix start increasing blue paths of order $F-1$.
+If $m$ vertices in the first block failed to start $F$-paths, all
+their edges to those $m$ suffix vertices would be red. Reverse pairing
+would give a linear red $m$-nest. At most $m-1$ of the first $d$
+vertices fail, proving the starting assertion. Reverse the list for
+the ending assertion. Since $d(F-1)+m\ge2d$, the blocks are disjoint.
+\end{proof}
+
+\begin{theorem}\label{thm:all-even-paths}
+For all $m\ge2$ and all even $b\ge6$,
+\[
+ \Rc(\NM_{4m},\MP_b)=(2m-1)(b-1)+2 .
+\]
+\end{theorem}
+\begin{proof}
+Write $b=2F$ and $d=2m-1$. In a coloring avoiding both targets at
+$d(2F-1)+2$, the balanced shallow lists of
+Lemma~\ref{lem:balanced-even} each have exactly $d(F-1)+m$ vertices.
+In each use the first and last blocks from
+Lemma~\ref{lem:ordered-early-witnesses}. At either join every edge
+from a selected end to a selected start is red, since a blue edge
+would concatenate $F+F=b$ vertices. The two disjoint red $m$-nests
+so obtained form a cyclic $2m$-nest. The lower coloring is the
+one in Proposition~3.9 of \cite{kpy}.
+\end{proof}

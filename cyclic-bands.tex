@@ -1,0 +1,150 @@
+\subsection{Two blocking thresholds at a reversed pair}\label{sec:cyclic-bands}
+
+Let $K(x,h)=\max\{0,1+\lfloor(x-h)/2\rfloor\}$. A reversed pair of rank
+witnesses in one light interval gives blue path tests in both circular
+directions, at different thresholds.
+\begin{lemma}\label{lem:cyclic-separation}
+Let $t$ be the maximum blue path order in a light interval. For a starting
+band of width $a$ and an ending band of width $c$ put $g=t-a+1$ and
+$f=t-c+1$. Every vertex of the starting band precedes every vertex of the
+ending band if
+\[
+ \min(f,g)\ge m,\qquad f+g-1>t,\qquad K(f+g,t+1)+K(f+g,b)\ge m.
+\]
+\end{lemma}
+\begin{proof}
+Suppose an ending witness $P_1,\ldots,P_f$ finishes no later than a
+starting witness $Q_1,\ldots,Q_g$ begins. If their endpoints coincide,
+concatenation gives $f+g-1>t$. Otherwise the two paths occur in order
+$P,Q$. For $0\le i<K(f+g,t+1)$ the edge $P_{f-i}Q_{1+i}$ is red,
+since a blue edge would concatenate at least $t+1$ vertices within
+the interval. For $0\le j<K(f+g,b)$ the edge $P_{1+j}Q_{g-j}$ is red:
+starting at $Q_1$ and going clockwise through the seam would give at
+least $b$ vertices. Take initial segments of the two index ranges
+with sizes totaling $m$. Since $f,g\ge m$, all endpoints are distinct,
+and in the list $P,Q$ the latter chords enclose all the former chords.
+They give a linear red $m$-nest.
+\end{proof}
+
+\begin{theorem}\label{thm:cyclic-bands}
+Write $k=2m$ and $r=2m-1$. The equality
+$\Rc(\NM_{4m},\MP_b)=r(b-1)+2$ holds for $m=3,4,5,6,7$
+from $b=10,14,19,25,30$, respectively. For every $m\ge8$ it holds
+for all $b\ge6m-12$ and also at $b=6m-14$.
+\end{theorem}
+\begin{proof}
+Take the two balanced light lists of Theorem~\ref{thm:balanced-tail}.
+Write $N=\lfloor(r(b-1)+1)/2\rfloor$ for their smaller order.
+By Theorem~\ref{thm:full-levels}, a list of order $L$ and blue maximum
+$t$ has at least
+\[
+ V(L,t,w)=\max\{w,L-(r-1)(t-w)-\min(2,t-w)\}
+\]
+vertices on its top $w$ levels in either direction.
+
+Here is the finite arithmetic test. Consider each pair of maxima
+$p,s\in[1,b-1]$ permitted by the capacities
+$L\le(r-1)t+\min(2,t)$ on the two lists, and put $E=p+s-b$.
+If $p,s\ge2m$ and $E\ge2m-2$, the two disjoint stacks on longest
+paths give a contradiction. Otherwise, on each list take the least $w$
+with $V(L,t,w)\ge m$. If Lemma~\ref{lem:cyclic-separation} separates
+the two bands of width $w$ on each list, the quantile join argument
+gives two disjoint $m$-nests.
+
+Alternatively choose widths $a,c$ on the two lists, each satisfying
+the separation lemma in its own list, with $a+c\le E+2$. The threshold
+ranks across each join sum to at least $b$, so all its cross-edges are
+red. Let $A,B$ be the two population lower bounds. For any
+$1\le h\le\min(m,A,B)$, $h$ nested cross-edges can leave the unused
+vertices of either designated band inside the innermost chord by using
+its outer $h$ vertices. The largest rank class among the remaining
+vertices gives a total depth of at least
+\[
+ h+\max\left\{
+  \left\lfloor\frac{\lceil(A-h)/a\rceil}{2}\right\rfloor,  \left\lfloor\frac{\lceil(B-h)/c\rceil}{2}\right\rfloor\right\}.
+\]
+If this reaches $m$, both joins give disjoint $m$-nests.
+
+For $3\le m\le7$ the following finite checks cover the difference
+from Theorem~\ref{thm:shell-tail}. The script
+\texttt{check\_two\_stacks.py} in the verification appendix implements
+the displayed integer tests.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}\toprule
+$m$ & Orders checked & Remaining ordered pair $(p,s)$\\\midrule
+3 & $10,11$ & none\\
+4 & $14,15,16$ & none\\
+5 & $19,20,21$ & $(12,14)$ at $b=19$ only\\
+6 & $25,26,27$ & none\\
+7 & $30,31,32,33$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+At $(m,b)=(5,19)$ the list sizes are 81 and 82. Thus two light
+82-intervals meeting in a single common endpoint would force the
+maximum on either one to drop from 14 to 12 upon deleting that endpoint.
+This is impossible. As in Corollary~\ref{cor:nm12-eleven}, opposite
+half intervals cannot both be heavy. If all halves are light such
+a pair exists; otherwise take the light half after a heavy-to-light
+transition and the light complement of the preceding heavy half.
+This eliminates the sole remaining pair.
+
+For $m\ge8$ write $b=6m-J$. Theorem~\ref{thm:shell-tail} leaves the
+four consecutive bridge values $J=9,10,11,12$ and the separate value
+$J=14$. The table gives the finite parameter choices that prove these
+families simultaneously.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}\toprule
+$J$ & $A_*$ & $C$ & $z$ in order $A=4,\ldots,A_*$\\\midrule
+9  & 6  & 5 & $0,0,1$\\
+10 & 6  & 5 & $0,0,1$\\
+11 & 8  & 6 & $0,0,1,1,2$\\
+12 & 8  & 6 & $0,0,0,1,2$\\
+14 & 10 & 7 & $0,0,0,0,1,2,3$\\\bottomrule
+\end{tabular}
+\end{center}
+In these rows $N\ge r(3m-8)\ge2mr$, so both local blue maxima are
+at least $2m$ and their sum is at most $b+2m-3$. One list must fail
+the original quantile separation, else its two joins suffice.
+For its maximum $t$ and quantile widths $a\ge c$, recall
+\[
+ t\le a+c+2m-4,\quad a,c\le m,\quad
+ N\le(r-1)(t-a+1)+m+1.
+\]
+Thus $t\le4m-4$. Each table row gives $t\ge4m-A_*$: at
+$t_0=4m-A_*-1$ the last upper bound is less than $N$ even with $a$
+replaced by $\lceil(t_0-2m+4)/2\rceil$, and this upper bound is
+nondecreasing with $t$. Orient the lists with $p\ge s$.
+If $p>4m-4$, the other list is the one just bounded, forcing
+$p+s\ge8m-A_*-3>b+2m-3$. Hence $p=4m-A$, $4\le A\le A_*$, and
+$s\le s_*=4m-\max(A,J+3-A)$.
+
+Take widths $u=m-z$ and $w=s-3m+C$. Put $v=s_*-3m+C$, so
+$1\le w\le v$, and write $f=p-u+1$, $g=3m-C+1$. For all the table
+entries the rank thresholds satisfy
+\[
+\begin{gathered}
+ f,g\ge m,\quad 2f-1>p,\quad 2g-1>s_*,\quad f+g\ge b,\\
+ K(2f,p+1)+K(2f,b)\ge m,\qquad K(2g,s_*+1)+K(2g,b)\ge m.
+\end{gathered}
+\]
+Thus both lists separate and the selected cross pairs are red.
+Take $h=m$, except at $(J,A)=(11,6)$ where $h=m-1$.
+The first population is at least $h$ by its width or by
+$N-(r-1)(p-u)-2$. The second lower bound
+$T=N-(r-1)(3m-C)-2$ is at least $m$, also proving $w\ge1$ by rank
+capacity. In the exceptional case $T\ge m+v$, leaving a red clique edge
+among at least $w+1$ inner vertices after the $m-1$ cross edges.
+This proves the required two disjoint linear nests in every case.
+
+For clarity, the table inequalities are affine checks on the whole
+range of $m$. After substitution, the quadratic terms cancel in each
+population difference, the local stack sizes are positive with integral
+affine values, and the global stack sizes are constant. For each of the
+23 table entries the verifier checks nonnegativity of the value at
+$m=8$ and of its slope, computed by subtraction at $m=9$.
+The known lower coloring gives the asserted equalities.
+\end{proof}
+
+\paragraph{A direct calculation at 47 vertices.}
+For $m=3,b=10$ the shallow intervals both have order 23.
+Four rank levels hold at most $4\cdot4+2=18$ vertices and five hold at most 22, so each interval has height at least six. If the two heights sum to at least 14, the last three vertices of a longest path on either interval pair in reverse with the first three of a longest path on the other: a blue chord would concatenate at least ten vertices. These two red three-nests are disjoint. Otherwise both heights are six or seven. At least five vertices in each rank direction on each interval have rank at least five. If an end of this rank lies before a start of this rank, choose corresponding five-vertex paths $P,Q$. The cross chords $P_5Q_1,P_4Q_2$ and $P_1Q_5$ must be red: blue would produce local paths of orders ten and eight, or a cyclic path of order ten, respectively. They form a linear red three-nest. If the end equals the start, concatenation already gives a nine-vertex local path. Hence the high ranks are separated on both intervals. At either join their rank sum is at least ten and three reversed pairs are red. The two disjoint nests give the upper bound; the published lower coloring has 46 vertices.

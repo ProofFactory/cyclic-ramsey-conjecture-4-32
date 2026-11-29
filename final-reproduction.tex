@@ -1,0 +1,53 @@
+\section{Reproducing the evidence}\label{app:replay}
+\small
+The proof of Theorem~\ref{thm:main} is analytic at every parameter.
+The source distribution includes independent finite checks and historical
+certificates. From its root run \texttt{python3 -B replay.py}. All default
+checks use the Python standard library and run sequentially. The build
+commands for this paper and the separate human-verification packet are
+in \texttt{README.md}. The manifest supplies SHA-256 hashes.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}\toprule
+Matching edges & Path vertices & Exact value & Evidence in the supplement\\\midrule
+3&10&28&Four-clique reduction and unique lower coloring\\
+4&4&11&Direct forbidden-pattern certificate\\
+6&5&22&Unconditional interval and path certificate\\
+6&6&27&Ordered 13-vertex lemma on two disjoint intervals\\
+6&7&32&Two shallow 15-windows in an order-32 host\\
+8&4&23&Unconditional geometric clauses and refutation\\
+10&4&29&Unconditional geometric clauses and refutation\\
+\bottomrule\end{tabular}
+\end{center}
+At 23 and 29 vertices the checker validates every retained input clause
+as a geometric implication and checks all 13,062 and 149,638 derived
+clauses respectively. At 29 the ordered derivation uses 5,987,295 unit
+antecedents. The finite proof at 32 applies the antichain restrictions
+in the original 32-vertex host before dropping two vertices. These
+computations supplement the general proofs. The new four-path argument,
+the independent project checks and the parameter checks at $m=2$
+are documented under \texttt{notes/round\_nine/}. Scoped primary-source
+attributions and a separate record of contributions are included.
+
+\paragraph{Checking the original entry.}
+From the unpacked root run the following command.
+\par\smallskip\noindent\verb|python3 -B appendix/target28/check.py|\par\smallskip
+\noindent The checker decodes each retained clause as a forbidden clockwise pattern
+or a choice of a red four-clique. The four-clique choices cover every
+four-subset up to rotation. To check a derived clause it temporarily
+sets its literals false, uses the recorded unit implications, and requires
+a contradiction. The last derived clause is empty. The same program
+checks the red distances one and two on 27 vertices and the absence of
+both targets. The full replay first regenerates the input and proof
+and compares both files byte for byte with the supplied copies.
+
+\paragraph{Checking the triangle argument.}
+The dedicated replay is
+\par\smallskip\noindent\verb|python3 -B notes/round_nine/triangles/check_closure_audit.py|\par\smallskip
+\noindent It checks the gap attachment rule on all 3,166 six-vertex colorings
+without a blue cyclic four-path, follows a single exceptional gap
+edge until it meets a boundary, and tests the degree transfer with
+exact rational arithmetic. One positive-excess example has 77 vertices.
+These finite controls test individual implications. The translation and
+degree inequalities in Section~\ref{sec:four-uniform} apply at every
+even matching size.

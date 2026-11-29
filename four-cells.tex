@@ -1,0 +1,59 @@
+\subsection{Four-path certificates at orders 23 and 29}
+\begin{proposition}\label{prop:four-cells}
+$\Rc(\NM_{16},\MP_4)=23$ and $\Rc(\NM_{20},\MP_4)=29$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+For $k=8,10$ take $n=3k-1$ in the interval-depth encoding of
+Theorem~\ref{thm:five-local}, using $k$ as the forbidden nest size and
+four as the forbidden blue path order. No initial edge colors or
+symmetry assumptions are needed. The verifier validates each original
+clause geometrically: a four-path uses three edges of a quadrilateral's
+perimeter, depth persists under interval inclusion, a red outer chord
+adds one to interior depth, and red nests on disjoint intervals join.
+The following numbers are for the inputs and derivations actually
+supplied and checked. Each derivation ends in the empty clause.
+\[
+\begin{array}{rrrr}
+ n & \text{input clauses} & \text{derived clauses} & \text{unit antecedents}\\
+ 23&17{,}518&13{,}062&459{,}719\\
+ 29&65{,}823&149{,}638&5{,}987{,}295
+\end{array}
+\]
+The lower construction in Section 1 has 22 and 28 vertices respectively.
+\end{proof}
+
+The first higher even row still open at $b=4$ is $k=12$, with
+conjectured value 35. Two limitations on a possible counterexample are
+worth recording. First, at least three vertex-disjoint blue triangles
+are required when $k\ge8$. The signed proof in the supplement counts
+the missed adjacencies to two triangles, then partitions the six gaps
+between their alternating vertices into red cliques. The first vertices
+in three gaps of the same parity make a third triangle. Second,
+$k-1$ pairwise alternating blue triangles are impossible. Their labels
+would occur in the same order three times. Each of the two remaining
+vertices sends red to the nearest $k-1$ triangle vertices on either
+side. Those vertices constitute a red clique, since any two at forward
+distance below $k-1$ in the repeated order lie on an incident triangle
+gap and are red-adjacent. Choose disjoint such cliques for the two
+remaining vertices: if either intervening arc has fewer than $k-1$
+triangle vertices, the other supplies both end blocks; otherwise take
+one from each arc. The resulting disjoint cliques of even size $k$
+force the red $k$-nest.
+
+For fixed triangle count the gap reduction also has a uniform
+criterion. If there are $t\ge2$ blue triangles and
+$k\ge2t^2+t+3$, two of them alternate, have three blue edges between
+them, and each misses at most one possible adjacency to its exterior.
+The proof in the supplement counts omitted adjacencies twice between
+triangles and once from outside. It bounds this total by $2t-3$ using
+the degree inequality on edges outside all triangles. The resulting
+six gaps satisfy the same clique restrictions; whether they can force
+more than the $t$ triangles already counted remains open.
+In fact, for even $k\ge10$ the signed gap analysis excludes exactly
+three triangles as well. A deficiency count on the nine triangle
+vertices gives a perfectly matched pair for which each of the six
+vertices misses at most one possible exterior attachment. Consecutive
+pairs of gaps are again red cliques. First and last representatives,
+or first representatives in both parities of gaps, produce two more
+disjoint blue triangles. Thus any remaining counterexample must contain
+at least four vertex-disjoint blue triangles.

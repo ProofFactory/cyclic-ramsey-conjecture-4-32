@@ -1,0 +1,55 @@
+\subsection{Unequal intervals for odd path orders}\label{sec:odd-path-orders}
+
+\begin{theorem}\label{thm:all-odd-paths}
+For all $m\ge2$ and all odd $b\ge7$,
+\[
+ \Rc(\NM_{4m},\MP_b)=(2m-1)(b-1)+2 .
+\]
+\end{theorem}
+\begin{proof}
+Write $b=2t+1$, $d=2m-1$ and $n=2dt+2$, where $t\ge3$.
+Assume an avoiding coloring and put
+\[
+ S=d(t-1)+m,\qquad H=dt+m.
+\]
+Then $S+H=n-1$. If disjoint shallow intervals of lengths $S,H$
+exist, apply Lemma~\ref{lem:ordered-early-witnesses} on them
+with path orders $t$ and $t+1$, respectively. At each join the
+thresholds sum to $2t+1=b$, so $m$ reverse-paired red chords
+are available. The two nests lie in disjoint arcs, a contradiction.
+
+Slide an $H$-interval around the circle one vertex at a time.
+If all are shallow, any chosen $H$-interval and any disjoint
+$S$-interval suffice, since $S<H$. If both shallow and nonshallow
+$H$-intervals occur, choose a nonshallow $I$ followed by a shallow
+$I'$ one step later. The complement of $I$ is shallow, since disjoint
+linear red $m$-nests are impossible. It has $S+1$ vertices.
+Delete its first vertex, which is the last vertex of $I'$; this
+gives a shallow $S$-interval disjoint from $I'$.
+
+It remains that every $H$-interval contains a linear red $m$-nest.
+Then every complementary $(S+1)$-interval is shallow. Since
+$S+1\ge2d$, every $2d$-interval is shallow. Partition any $n-1$
+successive vertices into $b$ consecutive blocks, the first and last
+of size $m$ and the $b-2$ interior blocks of size $d$; their total
+is $2m+(b-2)d=n-1$. In the first block its $m$ vertices are
+reachable by one-vertex blue paths. Inductively, call a vertex in
+the next block reachable if one blue edge extends a path that met
+each earlier block in one vertex. Given at least $m$ reachable
+vertices in the previous block, $m$ unreachable vertices in the
+next would be red-complete to those $m$. Reverse pairing would
+give a linear red $m$-nest on the adjacent blocks, which together
+have at most $2d$ vertices. Thus at most $m-1$ vertices of the next
+block are unreachable. Each interior block has at least $m$ reachable
+vertices, and the last block has at least one. This gives a blue
+$b$-path, the final contradiction. The lower bound is
+Proposition~3.9 of \cite{kpy}.
+\end{proof}
+
+\begin{corollary}\label{cor:all-long-paths}
+For all $m\ge2$ and all $b\ge6$,
+$\Rc(\NM_{4m},\MP_b)=(2m-1)(b-1)+2$.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{thm:all-even-paths} and~\ref{thm:all-odd-paths}.
+\end{proof}

@@ -1,0 +1,69 @@
+\subsection{Five blocks for a five-vertex path}\label{sec:five-blocks}
+\begin{theorem}\label{thm:all-five}
+For every $m\ge2$, $\Rc(\NM_{4m},\MP_5)=8m-2$.
+\end{theorem}
+\begin{proof}
+Set $d=2m-1$, $c=m+d=3m-1$ and $n=4d+2$. Call an interval heavy
+when it contains a linear red $m$-nest. In an avoiding coloring,
+any two heavy intervals intersect. Write $A_x=[x,x+c-1]$ and
+$H_x=[x,x+2d-1]$, with subscripts and endpoints taken modulo $n$.
+For each starting position $s$, leave out $s-1$ and divide the rest
+into five consecutive blocks of sizes $m,d,d,d,m$. The adjacent
+block unions, in order, are
+\[
+             A_s,\quad H_{s+m},\quad H_{s+m+d},\quad A_{s+m+2d}.
+\tag{*}
+\]
+At least one is heavy. Otherwise the block reachability argument
+of Theorem~\ref{thm:all-odd-paths} gives a blue five-path: $m$
+reachable vertices force all but at most $m-1$ vertices of the next
+block to be reachable, by reverse pairing.
+
+Choose the index $f(s)\in\{1,2,3,4\}$ of a heavy union in each row
+of~$(*)$. Write $h=n/2=2d+1$. Intervals of the same index at offsets
+$h-1,h,h+1$ are disjoint, since their lengths are at most $2d$.
+Hence $f(s)$ differs from $f(s+h)$ and $f(s+h+1)$, and $f(s+1)$
+differs from $f(s+h+1)$. If all adjacent changes of $f$ had magnitude
+at most one, the three corresponding differences, in that comparison
+order, would have the same nonzero sign. Thus $f(s)-f(s+h)$ would
+have constant sign, contrary to its zero sum. A jump of magnitude at
+least two occurs. Comparing the four intervals before and after that
+one-step slide, all such pairs are disjoint except for a change
+$3\to1$ or $4\to2$. In each exception the intervals share just their
+boundary vertex: they arise from pairs of blocks separated by one
+block boundary at the two nearly identical placements. In the first
+case the short interval ends where the long one begins; in the second
+case the long one ends where the short one begins. Reflect if needed
+and put this common vertex at zero. We now have heavy $A_{5m}$
+(ending at zero) and $H_0$.
+
+The following three rows force further heavy intervals. Each entry
+in the last column lists previously heavy intervals disjoint from
+the three unselected choices of~$(*)$, in their left-to-right order.
+\[
+\begin{array}{ccc}
+ s & \text{forced choice} & \text{intervals excluding the other choices}\\
+ 1 & H_{3m} & A_{5m},\ A_{5m},\ H_0\\
+ 1-m & H_{2m} & H_{3m},\ A_{5m},\ H_0\\
+ 6m & A_{3m} & H_{2m},\ H_{3m},\ A_{5m}
+\end{array}
+\]
+For these tests, intervals of lengths $p,q$ starting at $i,j$ are
+disjoint exactly when the least nonnegative residue of $j-i$ lies
+in $[p,n-q]$. Substitute the starts in~$(*)$ and $n=8m-2$.
+For example the third row takes its last choice. Its
+other three intervals run from $6m$ through $m$, from $7m$ through
+$3m-1$, and from $m+1$ through $5m-2$, respectively, clockwise.
+
+Finally, if $A_x,A_j$ are heavy with clockwise separation
+$\delta=j-x$ in $[d-1,c-1]$, take $s=x-1-m-2d$. Its last choice
+is $A_{x-1}$. Its first interval begins at $x+c$ modulo $n$ and is
+disjoint from $A_x$. Its second extends from $x-2d-1$ to $x-2$ and
+is likewise disjoint from $A_x$. Its third extends from $x-d-1$ to
+$x+d-2$; the interval $A_j$ lies in its complement because
+$\delta\ge d-1$ and $\delta+c\le n-d-1$. Thus $A_{x-1}$ is heavy.
+Start with $x=3m,j=5m$, for which $\delta=2m\in[d-1,c-1]$.
+Repeating increases the separation to $c$. The two resulting length-$c$
+intervals are disjoint since $2c\le n$. This contradiction proves
+the upper bound. Proposition~3.9 of \cite{kpy} gives the lower bound.
+\end{proof}

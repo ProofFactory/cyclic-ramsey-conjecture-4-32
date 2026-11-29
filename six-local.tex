@@ -1,0 +1,39 @@
+\subsection{An ordered lemma on thirteen vertices}
+\begin{lemma}\label{lem:local-thirteen}
+In a linearly ordered coloring on thirteen vertices with red nesting
+depth at most two, three starts of increasing blue three-paths precede
+three ends of increasing blue three-paths.
+\end{lemma}
+\begin{proof}[Finite proof]
+For each of the 78 edges let a Boolean variable mean red. Introduce
+thirteen start flags and thirteen end flags. For every ordered triple
+$a<b<c$, two blue edges $ab,bc$ imply the start flag at $a$ and the
+end flag at $c$. For every six vertices in increasing order forbid
+their three mirror edges from all being red.
+
+If the assertion fails, a pivot $i$ has at most two starts strictly
+before it and at most two ends strictly after it. For example take
+the third start when it exists; if there are fewer than three starts,
+use the final vertex. All thirteen pivots are represented by one flag
+apiece, with at least one active. For each pivot forbid all triples of
+start flags strictly to its left and all triples of end flags strictly
+to its right when that pivot is active.
+
+These 117 variables and 3,719 clauses have a checked reverse
+unit-propagation refutation using 506 derived clauses. The verification
+appendix gives the clause generator, the ordered unit antecedents,
+and the checker. Thus no failure pivot exists.
+\end{proof}
+
+\begin{corollary}\label{cor:nm12-six}
+$\Rc(\NM_{12},\MP_6)=27$. In particular the equality
+$\Rc(\NM_{4m},\MP_{2m})=(2m-1)^2+2$ holds for $m\ge3$.
+\end{corollary}
+\begin{proof}
+At order 27, Lemma~\ref{lem:balanced-even} gives two disjoint shallow
+lists of length 13. Apply Lemma~\ref{lem:local-thirteen} on each.
+At both joins every chosen end-to-start edge is red, since $3+3=6$.
+The two disjoint red three-nests yield a cyclic six-nest. The matching
+lower bound gives equality. Theorem~\ref{thm:rank-position} supplies
+the other diagonal values.
+\end{proof}

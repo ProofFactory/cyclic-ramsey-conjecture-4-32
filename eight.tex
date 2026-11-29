@@ -1,0 +1,54 @@
+\subsection{Path order eight and a sliding-window lemma}
+\label{sec:eight-sign}
+
+\begin{lemma}\label{lem:sliding-sign}
+On a directed circle of $n$ positions, let $W_i$ be the $L$ consecutive
+vertices starting at $i$, with $2L+1\le n$. Give each window a label
+$c_i\in\{-1,0,1\}$. If disjoint windows have different labels, some
+two consecutive windows have labels $-1$ and $1$, in either order.
+\end{lemma}
+\begin{proof}
+Otherwise consecutive label differences have absolute value at most one.
+Put $a=\lfloor n/2\rfloor$. Each of $W_{i+a},W_{i+a+1}$ is disjoint
+from $W_i$, so its label differs from $c_i$. These two consecutive labels
+cannot pass from below $c_i$ to above it. Consequently
+$c_i-c_{i+a}$ and $c_i-c_{i+a+1}$ have the same nonzero sign.
+Likewise $W_i,W_{i+1}$ are both disjoint from $W_{i+a+1}$, giving the
+same sign for $c_{i+1}-c_{i+a+1}$. The differences $c_i-c_{i+a}$
+therefore all have one sign, contrary to their zero sum over the circle.
+\end{proof}
+
+\begin{theorem}\label{thm:eight-sign}
+$R_{\mathrm{cyc}}(\NM_{12},\MP_8)=37$.
+\end{theorem}
+\begin{proof}
+The even lower construction gives $37$. Suppose a coloring of 37 vertices
+avoids both targets. Call an interval heavy if it contains a linear red
+three-nest and light otherwise. Two disjoint heavy intervals are impossible
+since their nests form a cyclic red six-nest.
+
+In a light interval of maximum increasing blue path order at most five,
+let the starting and ending bands consist of vertices starting and
+ending a four-vertex path, respectively. Every starting-band vertex
+precedes every ending-band vertex. Otherwise take a four-path $P$ ending
+no later than the start of a four-path $Q$. Coincidence gives a seven-path
+within the interval. Under strict separation, the edges $P_4Q_1$ and
+$P_3Q_2$ are red, as they would otherwise join eight or six vertices
+inside the interval. The edge $P_1Q_4$ is red too, since in the other
+direction it joins all eight vertices cyclically. These three edges form
+a linear red three-nest. In either rank direction the three levels below
+the band contain at most $4\cdot3+2=14$ vertices, by
+Corollary~\ref{cor:almost-cover}.
+
+Lemma~\ref{lem:balanced-even} gives disjoint light intervals of
+18 vertices each. On either one, if the maximum blue path order is at
+most five, use the two separated bands above. Each has at least
+$18-14=4$ vertices starting or ending a four-path. If the interval
+contains a blue six-path, use its first and last three vertices
+instead. Each first vertex starts a path of order at least four and
+each last vertex ends such a path. Thus in either case there are
+three starting vertices before three ending vertices on each list.
+At each join the ending and starting triples are red-complete, since a
+blue cross edge would join eight vertices. Reverse-pairing the triples
+at the two joins gives disjoint red three-nests, as required.
+\end{proof}

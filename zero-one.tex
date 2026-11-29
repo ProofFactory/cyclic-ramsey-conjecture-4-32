@@ -1,0 +1,75 @@
+\begin{theorem}\label{thm:one-short-side}
+Suppose the zero-excess short-side maxima are both one. Then \(b\le 2m\).
+\end{theorem}
+\begin{proof}
+Write \(q=b-1\) and suppose \(q\ge 2m\). Recall \(r=2m-1\).
+Both end-augmented short intervals are red cliques and \(uv\) is red.
+Since \(D(L)\ge m-1\) and \(|L|+1\le r\), the consecutive red clique
+\(C=[u,v]\) has exactly \(r+1\) vertices. Label them
+\(c_1,\ldots,c_{r+1}\) in clockwise order, followed by \(M\).
+Then \(|M|=r(q-1)+1\), \(D(M)=m-1\), and the maximum increasing blue
+path order in \(M\) equals \(q\).
+
+Let \(Y,Z\) denote all first and last vertices, respectively, of such
+\(q\)-vertex paths in \(M\). Each is a red clique by maximality of the
+paths. Both are red-complete to \(C\), since a blue edge would prepend
+or append a vertex of \(C\) to produce a cyclic \((q+1)\)-path.
+
+We use the following separation observation. Suppose in a linear interval
+of red depth at most \(m-1\) the end of a blue \(a\)-vertex path precedes
+the start of a blue \(b'\)-vertex path, with \(a,b'\ge m\).
+In reverse order pair the last \(m\) vertices of the first path with the
+first \(m\) of the second. These \(m\) pairs form a nest, so a blue pair
+joins the paths with at most \(m-1\) vertices lost from either one.
+The resulting path has order at least \(a+b'-2(m-1)\).
+If the end and start coincide, concatenation has order \(a+b'-1\).
+In particular every \(Y\) vertex precedes every \(Z\) vertex, since
+\(2q-2(m-1)>q\).
+
+Put \(S=M\setminus(Y\cup Z)\), \(\alpha=|Y|\), \(\beta=|Z|\).
+Its increasing blue paths have at most \(q-1\) vertices. Order \(S\) by
+reachability along increasing blue paths entirely in \(S\). An antichain is a red clique of
+size at most \(r\), so Dilworth's theorem \cite[Theorem~1.1]{dilworth} partitions this poset into
+\(r\) chains, allowing empty chains. Each chain refines to an increasing
+blue path. A chain of \(q-1\) vertices therefore is itself such a path.
+If \(\ell\) chains have this order, then
+\[
+ r(q-1)+1-\alpha-\beta=|S|\le r(q-2)+\ell,\qquad
+ \ell+\alpha+\beta\ge r+1 .
+\]
+Let \(A_0,B_0\) be the starts and ends of these \(\ell\) vertex-disjoint
+paths, paired by their paths. Each set is a red clique by the path bound
+in \(S\). Further, \(D_1=Y\cup A_0\) and \(D_2=Z\cup B_0\) are red
+cliques. For \(a\in A_0,y\in Y\), a blue \(ay\) with \(a<y\) extends a
+\(q\)-path. A blue \(ya\) with \(y<a\) gives a \(q\)-path in \(M\)
+ending outside \(Z\). Reverse the argument for \(Z,B_0\).
+
+Every \(D_1\) vertex precedes every \(D_2\) vertex. For \(A_0,B_0\)
+apply the separation observation inside \(S\) to two paths of order
+\(q-1\); we have \(2(q-1)-2(m-1)>q-1\). For the mixed pairs apply it
+inside \(M\) with orders \(q\) and \(q-1\), since
+\(2q-1-2(m-1)>q\). Both inequalities are strict already at \(q=2m\).
+
+Let \(U\) be the least length of a prefix \(P'\) of \(C\) such that the
+clockwise list \(D_2,P'\) contains a linear \(m\)-nest. The empty prefix
+fails since \(D_2\subseteq M\), and \(C\) alone suffices, so
+\(1\le U\le r+1\). The complementary suffix \(T\) of \(C\), of length
+\(t=r+1-U\), cannot give an \(m\)-nest on \(T,D_1\): the two lists lie
+in disjoint cyclic intervals, and the two nests would join into a cyclic
+\(2m\)-nest. Omit \(c_U\), retaining the prefix \(P\) of length
+\(u'=U-1\). Now \(D_2,P\) and \(T,D_1\) both lack an \(m\)-nest, with
+\(t+u'=r\).
+
+The vertices of \(D_1\) red to all of \(T\) form a red clique together
+with \(T\), of size at most \(r\). Thus at least \(t+\ell+\alpha-r\)
+members of \(D_1\) have a blue neighbor in \(T\), all in \(A_0\).
+At least \(u'+\ell+\beta-r\) ends in \(B_0\) likewise have a blue
+neighbor in \(P\). The sum of these lower bounds is
+\(2\ell+\alpha+\beta-r\ge\ell+1\). This is already impossible if
+\(\ell=0\). Otherwise some path has both a start blue to \(c_j\in T\)
+and an end blue to \(c_i\in P\). Since \(i<j\), starting at \(c_j\),
+traversing the path in \(M\), and ending at \(c_i\) gives a cyclic path
+of \(q+1=b\) distinct vertices, a contradiction.
+\end{proof}
+For \(m\ge3\) this leaves only the finite range \(4\le b\le2m\) in the
+subcase of short-side path order one, after the known endpoint \(b=3\).

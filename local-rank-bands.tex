@@ -1,0 +1,98 @@
+\subsection{The positions of high-rank vertices}\label{sec:local-rank-bands}
+
+\begin{lemma}\label{lem:rank-position}
+In a shallow list, let $A\ge u$ vertices start a blue path of order $r$,
+where $r\ge2$, and let $c$ be the position of the $u$th such vertex.
+For $1\le h\le\min(m,A-u+1)$, one has $c-1\le C(u,r,h)$, where
+\[
+ C(u,r,h)=
+ \begin{cases}
+ u+m-2,&h=m,\\
+ u-1+h+(2(m-h)-1)(r-1),&h<m .
+ \end{cases}
+\]
+The same upper bound holds for the number of positions after the
+$u$th such end counted from the right.
+\end{lemma}
+\begin{proof}
+Exactly $u-1$ qualifying starts occur before $c$, and at least $h$
+occur at or after it. Every other earlier vertex is red-adjacent to all
+these later starts, since a blue edge would give it starting rank
+greater than $r$. When $h=m$, $m$ such earlier vertices would give
+a linear red $m$-nest across the cut. Otherwise take the earliest $h$
+such vertices as the left ends of $h$ nested red pairs at this cut.
+If there are fewer, the claimed bound already holds. All the remaining
+earlier vertices of starting rank below $r$ lie inside the innermost
+pair. At most $2(m-h)-1$ of them can have any one starting rank,
+as $2(m-h)$ vertices of one rank give $m-h$ nested red clique edges.
+There are $r-1$ ranks available. This proves the bound; reversing the
+list interchanges starts and ends.
+\end{proof}
+
+\begin{theorem}\label{thm:rank-position}
+The equality $\Rc(\NM_{4m},\MP_b)=(2m-1)(b-1)+2$ holds for all
+$m\ge3$ and even $b\ge m+6$, and for all odd $b\ge2m+5$.
+It also holds for $b=2m$ for every $m\ge4$.
+\end{theorem}
+\begin{proof}
+Let $b=2F$ or $2F-1$, and put
+$L=\lfloor((2m-1)(b-1)+1)/2\rfloor$. On each shallow list given by
+Lemma~\ref{lem:balanced-even}, we shall find $m$ starts of rank at
+least $g$ before $m$ ends of rank at least $f$, with $f+g=b$.
+The two joins between lists then yield disjoint red $m$-nests.
+
+For even $b=2F$ use $f=g=F$. Theorem~\ref{thm:full-levels} gives
+at least $A=F+m-3$ qualifying vertices in either direction, and
+$L=(2m-1)F-m+1$. Theorem~\ref{thm:trimmed-tail} covers $F\ge m+1$.
+For $F\le m$ in the stated range we may take $h=F-2$ in
+Lemma~\ref{lem:rank-position}. Writing $C=C(m,F,h)$, the $m$th start
+has position at most $C+1$, and the $m$th end from the right has
+position at least $L-C$. The margin for strict separation is
+\[
+ L-2C-1=4F^2-2mF+m-13F+12.
+\]
+If $2F\ge m+6$, this is at least $m-F+12>0$. At $F=m$ it is
+$2m^2-12m+12>0$ for $m\ge5$.
+
+We use one observation about saturation. If the first $r-1$ forward
+levels contain exactly $(2m-2)(r-1)+2$ vertices, two of them are full.
+For their indices $i<j$, every point of level $i$ precedes the median
+of full level $j$, and every vertex of rank at least $r$ follows that
+median. Indeed, inserting a lower vertex after the median, or a higher
+one before it, would give a linear red $m$-nest with the full red
+clique: the inserted vertex's mirror partner forces a red edge by its
+rank. Thus the entire full $i$-clique precedes every such end.
+The reversed assertion holds for starting ranks.
+
+At $m=4$, $F=4$, the balanced light lists have length 25. The minimum
+population of threshold-four vertices is five in each direction.
+If both populations equal five, the preceding observation gives
+a full clique before every qualifying end and another after every
+qualifying start. An end no later than a start would strictly separate
+these two full antichains, contrary to Theorem~\ref{thm:full-levels}.
+Otherwise one population is at least six. The respective position
+bounds are at most $C(4,4,2)=14$ and $C(4,4,3)=9$, and
+$14+9+1<25$ gives strict separation.
+
+For odd $b=2F-1$, take $g=F-1$ and $f=F$. Here
+$F\ge m+3$ and $L=(2m-1)(F-1)$. At least $F+2m-5$ vertices have
+starting rank at least $g$, and at least $F-3$ have ending rank at
+least $f$. Thus the $m$th qualifying start has position at most $2m-1$.
+If $F\ge 2m+2$, the $m$th qualifying end has at most $2m-2$ vertices
+after it, so the claim follows from $L>4m-3$. Otherwise use
+$h=F-m-2<m$ on the ending side. The margin for strict separation is
+\[
+ L-C(m,F,h)-(2m-1)=F(2(F-m)-7)+8 .
+\]
+This is positive for $F\ge m+4$. If $F=m+3$ and there are at least
+$m+1$ qualifying ends, increase $h$ from one to two. This gains
+$2F-3$ on the displayed margin $8-F$, so separation still follows.
+Otherwise there are exactly $m=F-3$ qualifying ends, forcing saturation
+of the first $F-1$ forward levels and hence a full clique before every
+qualifying end. If an end is no later than the $m$th qualifying start,
+at most $m-1$ vertices of that clique have starting rank at least $g$.
+The other $m$ or more vertices are red-complete to the qualifying
+starts from the $m$th onward. These number at least
+$(F+2m-5)-m+1\ge m$. This gives a linear red $m$-nest, again
+impossible. The published lower coloring gives equality.
+\end{proof}

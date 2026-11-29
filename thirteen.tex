@@ -1,0 +1,26 @@
+\subsection{Matching size eight against a path of order thirteen}
+\begin{corollary}\label{cor:nm16-thirteen}
+For every $b\ge13$, $\Rc(\NM_{16},\MP_b)=7(b-1)+2$.
+In particular, $\Rc(\NM_{16},\MP_{13})=86$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:cyclic-bands} covers $b\ge14$.
+Suppose a coloring on 86 vertices avoids both targets at $b=13$.
+The balanced division in Theorem~\ref{thm:balanced-tail} gives disjoint
+light lists of orders 42 and 43. Each contains four starts of paths of
+order at least seven, all before four ends of paths of order at least
+seven. Indeed, if the list contains a ten-path, take its first four and
+last four vertices. Otherwise its blue maximum $t$ lies between seven
+and nine by Theorem~\ref{thm:full-levels}. In each rank direction
+there are at most $6\cdot6+2=38$ vertices on the first six levels,
+leaving at least four on levels seven and above.
+These starting and ending bands separate by
+Lemma~\ref{lem:cyclic-separation}, since $13>t$ and
+$K(14,t+1)+K(14,13)\ge3+1=4$.
+
+At either join each chosen end is red-adjacent to each chosen start
+across the gap, since $7+7\ge13$. Pairing the two sets of four in
+reverse order gives a red four-nest at each join. They lie in disjoint
+arcs and combine to give the forbidden cyclic eight-nest. The matching
+lower bound proves the assertion.
+\end{proof}

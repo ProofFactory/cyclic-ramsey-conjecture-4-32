@@ -1,0 +1,75 @@
+\subsection{Selecting early starts and late ends}\label{sec:trimmed-bands}
+
+\begin{lemma}\label{lem:trimmed-separation}
+Let a light interval of blue maximum $t$ contain $A$ vertices ending
+$f$-paths and $B$ vertices starting $g$-paths, where
+$\min(f,g)\ge m$ and $f+g-1>t$. Suppose that
+$1\le h\le m$,
+\[
+ K(f+g,t+1)\ge1,\qquad
+ K(f+g,t+1)+K(f+g,b)\ge h .
+\]
+Put $j=m-h$. If $A\ge v+j$ and $B\ge u+j$, the first $u$ of these
+starting vertices precede the last $v$ of these ending vertices.
+\end{lemma}
+\begin{proof}
+Order the ends $e_1<\cdots<e_A$ and starts $s_1<\cdots<s_B$.
+Failure gives $e_{A-v+1}\le s_u$. A common endpoint of these two
+types would concatenate $f+g-1>t$ vertices, so the inequality is strict.
+Take an $f$-path ending at $e_1$ and a $g$-path starting at $s_B$.
+From the two stacks in Lemma~\ref{lem:cyclic-separation} take $h$ red
+chords in total, including at least one from the inner stack.
+The innermost chord is $e_1s_B$. If $j>0$, strictly inside it lie
+\[
+ e_2<\cdots<e_{j+1}\le e_{A-v+1}<s_u\le
+ s_{u+j-1}<s_B .
+\]
+Each edge from one of these $j$ ends to one of these $j$ starts is red:
+a blue edge would concatenate $f+g>t$ vertices within the list.
+Pairing the two sets in reverse order adds $j$ red chords inside
+$e_1s_B$. For $j=0$ the original stack already suffices. In either
+case the light interval contains a linear red $m$-nest, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:trimmed-tail}
+For $m\ge3$ one has $\Rc(\NM_{4m},\MP_b)=(2m-1)(b-1)+2$
+for every even $b\ge2m+2$ and every odd
+$b\ge 2\lceil(5m+1)/3\rceil-1$.
+\end{theorem}
+\begin{proof}
+Put $F=\lceil b/2\rceil$ and $r=2m-1$. The two disjoint balanced
+light lists have sizes at least $L=\lfloor(r(b-1)+1)/2\rfloor$.
+We claim that in each list $m$ starting vertices of $F$-paths
+precede $m$ ending vertices of $F$-paths. Throughout this range
+$F\ge m+1$. If the list has a blue path of order $F+m-1$, its first
+and last $m$ vertices give the claim.
+
+Otherwise $t\le F+m-2$. By Theorem~\ref{thm:full-levels}, in either
+direction at most $(2m-2)(F-1)+2$ vertices have rank below $F$.
+The remaining population in each direction is at least
+\[
+ A=L-(2m-2)(F-1)-2=
+ \begin{cases}
+ F+m-3,&b=2F,\\
+ F-3,&b=2F-1 .
+ \end{cases}
+\]
+At the thresholds $f=g=F$, we have $2F-1>t$, $K(2F,b)=1$,
+and can take
+\[
+ h=\min\{m,H\},\qquad H=2+\lfloor(F-m+1)/2\rfloor .
+\]
+Indeed, $K(2F,t+1)\ge H-1\ge1$. The condition $A\ge2m-h$
+is equivalent to $A\ge m$ and $A+H\ge2m$.
+For even $b$, both inequalities already hold at $F=m+1$ and strengthen
+as $F$ increases. For odd $b$ in the stated range, $F\ge m+3$ gives
+$A\ge m$, and $3F\ge5m+1$ gives
+$F-1+\lfloor(F-m+1)/2\rfloor\ge2m$.
+Lemma~\ref{lem:trimmed-separation} with $u=v=m$ proves the claim.
+
+Across each join all selected end-to-start edges are red since
+$2F\ge b$. Pairing $m$ endpoints in reverse order gives a red
+$m$-nest at each join. These two nests occupy disjoint arcs and yield
+the forbidden cyclic matching. Proposition~3.9 of \cite{kpy} gives
+the matching lower bound.
+\end{proof}

@@ -1,0 +1,31 @@
+\subsection{A six-edge matching against a five-vertex path}
+\begin{theorem}\label{thm:five-local}
+$\Rc(\NM_{12},\MP_5)=22$.
+\end{theorem}
+\begin{proof}[Computer-assisted proof]
+The lower construction in Section 1 has 21 vertices. Suppose a
+coloring on 22 avoids both targets. A Boolean variable for each edge
+records whether it is blue. For each clockwise interval $I$ with a
+specified first vertex, assign $D(I,h)$ the truth value of the
+assertion that $I$ contains a linear red $h$-nest. Allow
+$1\le h\le\min(5,\lfloor |I|/2\rfloor)$. The upper bound follows
+from four families of necessary clauses.
+\begin{enumerate}
+\item Four successive perimeter edges on any five chosen vertices
+cannot all be blue.
+\item An $h$-nest persists in every containing linear interval.
+\item A red chord around a strict interior $(h-1)$-nest yields an
+$h$-nest, including the single-edge base case. An enclosing sixth
+edge is forbidden.
+\item Two disjoint clockwise intervals cannot contain linear nests
+of total size six or greater. Rotating their two endpoint words
+$UU^R,VV^R$ gives a single cyclic nest.
+\end{enumerate}
+The standalone verifier decodes each input clause and checks its
+interval endpoints, path or nesting thresholds against these rules.
+In the order listed there are 6,111, 1,926, 1,065 and 422 clauses.
+For each of 3,996 proposed consequences it negates the conclusion,
+checks the listed earlier clauses force successive unit literals, and
+checks the final cited clause is false. The last consequence is the
+empty clause. Thus no assignment from an avoiding coloring exists.
+\end{proof}

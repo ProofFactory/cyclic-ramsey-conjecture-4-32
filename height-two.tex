@@ -1,0 +1,201 @@
+\subsection{A short interval with two blue ranks}\label{sec:height-two}
+Let $d=2m-1$, $C=[u,v]$, $L=(u,v)$ and $M=(v,u)$. Assume both
+$[u,v)$ and $(u,v]$ have linear red depth at most $m-1$ and maximum
+increasing blue path order at most two. This is the $p=2$ situation
+when the larger of the two end-augmented short-side maxima is used
+for $p$. Write $N=|C|$ and $h=N-2m$. Let $S$ be the vertices that
+start a blue edge in $[u,v)$, and $T$ the vertices that end a blue edge
+in $(u,v]$. These two definitions omit opposite endpoints.
+
+\begin{lemma}\label{lem:height-two-cut}
+If $1\le x,y\le h$ and $x+y\le h+3$, some cut of $C$ leaves at least
+$x$ members of $S$ before the cut and at least $y$ members of $T$ after it.
+\end{lemma}
+\begin{proof}
+Vertices with no outgoing blue edge in $[u,v)$ form a red clique,
+so $|S|\ge N-1-d=h$. The reversed argument gives $|T|\ge h$.
+A vertex in $S\cap T$ would be the middle of a blue three-vertex
+path entirely in $L$. Thus $S$ and $T$ are disjoint.
+
+If the conclusion fails, cut immediately before the $x$th member of $S$.
+There are $x-1$ starts on the left and at most $y-1$ ends on the right:
+passing the $x$th start does not change the end count. The cut separates
+$u$ from $v$. Indeed, if that start were $u$, we could cut immediately
+after $u$, since every end follows it. Every member of $S$ precedes $v$.
+Write $c$ for the number of vertices on the left. If $c\ge m+x-1$,
+remove $v$ and the $x-1$ left starts. At least $N-x\ge 2m$ vertices
+remain, and the first $m$ lie on the left. Each is red to every later
+remaining vertex. Pairing the first $m$ in reverse order with the last
+$m$ gives a forbidden linear $m$-nest in $[u,v)$. If $N-c\ge m+y-1$,
+remove $u$ and the at most $y-1$ right ends and reverse the argument
+inside $(u,v]$. Hence $N\le(m+x-2)+(m+y-2)$, contradicting
+$x+y\le N-2m+3$.
+\end{proof}
+
+\begin{proposition}\label{prop:height-two-saturation}
+At order $n=d(b-1)+2$, a coloring avoiding both targets under these
+short-interval hypotheses satisfies $|[u,v)|\le2d-1$.
+\end{proposition}
+\begin{proof}
+Every level in either direction is a red clique of size at most $d$.
+If the two lists had $2d$ vertices each, their forward and backward
+levels would all be full. In either list the $d$ starts and $d$ ends
+of blue edges are disjoint and exhaust the list. Let $S_0,T_0$ be
+the starts and ends of blue edges lying wholly in $L$. Then the
+starts in $[u,v)$ are $\{u\}\cup S_0$, and the ends in $(u,v]$ are
+$T_0\cup\{v\}$. Thus $|S_0|=|T_0|=d-1$. These sets are disjoint and
+$|L|=2d-1$, leaving one vertex $w$ with no blue edge in $L$.
+It is a sink of $uw$ in $[u,v)$ and a source of $wv$ in $(u,v]$.
+
+The set $S_0\cup\{w\}$ is a red $d$-clique. If its last member is
+$s_0\in S_0$, the edge $us_0$ is red since $s_0$ starts a blue edge
+in $L$. It encloses the other $d-1=2m-2$ vertices of the clique, giving
+a linear $m$-nest in $[u,v)$. Thus every member of $S_0$ precedes $w$.
+Likewise, if $t_0\in T_0$ begins the red clique $T_0\cup\{w\}$, the
+red edge $t_0v$ encloses its $d-1$ other vertices and gives a linear
+$m$-nest in $(u,v]$. Hence every member of $T_0$ follows $w$.
+The two forward rank levels $\{u\}\cup S_0$ and $\{w\}\cup T_0$ in
+$[u,v)$ are full and physically separated. This contradicts
+Theorem~\ref{thm:full-levels} on that shallow interval.
+\end{proof}
+
+\begin{corollary}\label{cor:height-two-excess}
+Under the shortest-core hypotheses, in particular $D(M)=m-1$, at $p=2$ zero excess is impossible for $b\ge m+2$, and excess one
+is impossible for $b\ge3m+1$.
+\end{corollary}
+\begin{proof}
+Let $s$ be the maximum blue path order in $M$, let
+$\Delta=ds-|M|$, and let $Y,Z$ be the sets of starts and ends,
+respectively, of its $s$-vertex blue paths. Define
+$\delta_Y=d-|Y|$ and $\delta_Z=d-|Z|$. Rank capacity gives
+$\delta_Y,\delta_Z\le\Delta$. Corollary~\ref{cor:almost-cover} also gives
+\[
+               \delta_Y,\delta_Z\le\Delta-s+3.
+\]
+Indeed, at most two deletions suffice to leave a union of $d-1$ reachability
+chains in $M$. If $\lambda$ of them have $s$ vertices, then
+$|M|-2\le(d-1)(s-1)+\lambda$. Each of these $\lambda$ disjoint full
+chains is itself a blue path, since refining an interval between two
+chain vertices would otherwise give a longer path. Thus both extremal
+sets have size at least $\lambda$.
+
+At either excess, $b\le s+2$. For $s\ge m$ every $Y$ vertex
+precedes every $Z$ vertex. Coinciding endpoints would concatenate
+two $s$-paths to give order $2s-1>s$ within $M$. If an end
+precedes a start, take the corresponding separated longest paths
+$x_1,\ldots,x_s,y_1,\ldots,y_s$ in $M$. Every cross edge $x_i y_j$
+is red. Indeed, if $i\ge j$, a blue cross edge gives within $M$
+a path of order $i+s-j+1>s$. If $j>i$, use the same edge in the
+other direction from $y_j$ to $x_i$. The cyclic path consisting of
+$y_1,\ldots,y_j,x_i,\ldots,x_s$ has order $j+s-i+1\ge s+2\ge b$.
+The two paths are thus red-complete across and yield a linear
+$m$-nest within $M$, contrary to its depth.
+Write $E=p+s-b$. In both cases $s+2\ge b$, so $S$ is red-complete to
+$Z$, and $T$ to $Y$, by concatenating the blue witnesses across the
+respective join. Each of these four sets separately is a red clique.
+If $x=1+\delta_Z$ and $y=1+\delta_Y$ satisfy
+Lemma~\ref{lem:height-two-cut}, the chosen early $S$ vertices together
+with $Z$ form a red clique of size at least $d+1$. The chosen late $T$
+vertices and $Y$ form a second such clique in a disjoint cyclic interval.
+Their $m$-nests give a cyclic red $2m$-nest.
+
+For $E=0$, $s=b-2$ and $h=\Delta+1$, since $|C|+|M|=d(b-1)+2$.
+Proposition~\ref{prop:height-two-saturation} gives $|C|\le2d$,
+hence $\Delta\le d-2$. The rank capacity bound gives $x,y\le h$.
+If $2s\ge\Delta+4$, the near-cover bound gives
+$\delta_Y+\delta_Z\le2(\Delta-s+3)\le\Delta+2$, hence
+$x+y\le h+3$. These conditions hold when $s\ge m+1$.
+At $s=m$ the same argument applies unless $\Delta=2m-3$ and
+$\delta_Y=\delta_Z=m$: every other case still gives the requisite sum.
+This exception violates $\delta_Y\le\Delta$ when $m=2$.
+
+In the exception $N=2d$, $|Y|=|Z|=m-1$. Assume no cut has
+$x=y=m+1$ as desired. For $m\ge3$, these counts satisfy $x,y\le h$.
+The failure argument in Lemma~\ref{lem:height-two-cut} forces the cut
+immediately before the $(m+1)$st start to have exactly $d$ positions on
+each side: each side has at most $m+(m+1)-2=d$. Its left side has
+$m$ starts and its first right vertex is a start. Reversing the lists
+shows at this same middle cut that the right side has $m$ ends and the
+last left vertex is an end.
+
+Put $A=[u,v)$; $|A|=2d-1$, so $|S|\in\{d-1,d\}$. Color its
+positions by labels $1$ for starts and $2$ for the rest. Any blue edge
+strictly increases the label. If a label has a full $d$-clique, every
+lower label precedes its median and every higher label follows the
+median, by the mirror argument in Corollary~\ref{cor:almost-cover}.
+If $|S|=d$, all $m-1$ left nonstarts come after all $m$ left starts.
+Pair $m-1$ left starts in reverse order with the $m-1$ right starts.
+Their red stack encloses the $m-1$ left nonstarts, including a red
+pair for $m\ge3$, contrary to shallowness. If $|S|=d-1$, the $d$
+nonstarts are full. The $m-1$ left nonstarts lie before their median,
+which is the first right nonstart. All $m-2$ right starts precede it.
+Pair the $m-1$ left nonstarts with $m-1$ right nonstarts. The stack
+encloses all $m-2$ right starts, giving the same contradiction for
+$m\ge4$.
+
+For $m=3$, the remaining case has $|S|=|T|=4$ by the preceding
+argument and its reversal. Number $C=0,\ldots,9$ and $M=10,\ldots,21$.
+The cut fixes $5\in S$, $4\in T$, with three other starts in
+$\{0,1,2,3\}$ and three other ends in $\{6,7,8,9\}$. The 16 cases
+are enumerated in the supplemental checker \texttt{height\_three.py}.
+Keep the two $Y$ vertices and then the two $Z$ vertices in their
+physical order after $C$. Inside $C$ mark $ij$ ($i<j$) red whenever $(j<9\ \text{and}\ i\notin S)$ or $(i>0\ \text{and}\ j\notin T)$. Mark $S$--$Z$, $T$--$Y$ and the pairs within $Y,Z$
+red. Excluding a red three-nest in either augmented short list and
+a cyclic six-nest on these 14 vertices leaves only
+$S=\{0,2,3,5\}$, $T=\{4,6,7,9\}$.
+
+Both directional rank words on $M$ have level sizes $(5,5,2)$:
+their last levels have size two and the other ten positions occupy
+two levels of capacity five. Of the $\binom{12}{2}\binom{10}{5}$
+forward words, 20 survive the exclusion of separated full levels
+and of a linear three-nest of compulsory red edges. Reverse the
+same 20 words to obtain the backward candidates. For a pair $f,g$,
+$f_i+g_i\le4$, and $i<j$ forces red if $f_i\ge f_j$ or $g_i\le g_j$.
+The depth test now leaves just $(111121222233,332222121111)$ in
+physical order; $Y=\{10,11\}$ and $Z=\{20,21\}$.
+The edges of $(0,1,9,14,20)$ are all blue. Indeed making each
+successive edge red would give the indicated nest, whose other
+edges are compulsory red:
+\[
+\begin{array}{c|l}
+01 &(0,1),(2,21),(3,20),(4,10),(5,8),(6,7)\\
+1\,9 &(1,9),(2,8),(3,5)\\
+9\,14 &(1,2),(3,21),(5,20),(9,14),(10,13),(11,12)\\
+14\,20 &(14,20),(16,19),(17,18).
+\end{array}
+\]
+The six-edge nests are cyclic; the three-edge nests are in $(u,v]$
+and $M$, respectively. This excludes the exceptional case.
+
+For $E=1$, $s=b-1\ge3m$, $\Delta=N-2\le2d-1$, and
+$h=\Delta-d+1$. Here $s\ge d+3$ and $2s\ge\Delta+d+4$,
+using $d=2m-1$ and $m\ge2$. The bound $\delta_Y,\delta_Z\le\Delta-s+3$
+yields $x,y\le \Delta-s+4\le h$ and
+$x+y\le2\Delta-2s+8\le h+3$. The lemma therefore gives the
+required contradiction in both cases.
+\end{proof}
+
+\paragraph{A shorter threshold at excess one.}
+In fact this case is excluded for every $b\ge 1+\lceil 8m/3\rceil$. Here
+$s=b-1$, so all of $C=[u,v]$ sends red to both $Y$ and $Z$.
+Write $a_0=s+d-\Delta-3$. The chain count above gives
+$|Y|,|Z|\ge a_0$. Saturation is impossible by
+Proposition~\ref{prop:height-two-saturation}, so $|C|\le2d$ and
+$\Delta=|C|-2\le4m-4$. Thus $a_0\ge s-2m>0$. The light-interval capacity $|M|\le(d-1)s+2$ gives $|C|=\Delta+2\ge s\ge2m$.
+A red clique of $a$ vertices at a join needs only $m$ short-side
+vertices when $a\ge m$. For $1\le a<m$, a proper end block of
+$4m-3a-1$ vertices suffices. Pair its $a$ vertices farthest from the
+clique in reverse order to the clique. The remaining $4(m-a)-1$
+block vertices lie inside the resulting stack. They have at most two
+blue ranks, so at least $2(m-a)$ form a red clique, supplying $m-a$
+further nested edges. The reversed order gives the opposite join.
+If $a_0\ge m$, two disjoint blocks of $m$ vertices exist because
+$|C|\ge 2m$. If $a_0<m$, disjoint proper end blocks of length at most
+$4m-3a_0-1$ suffice. Their total fits when
+\[
+  |C|=\Delta+2\ge 2(4m-3a_0-1),
+  \quad\text{equivalently}\quad 6s\ge5\Delta-4m+20 .
+\]
+This holds at $6s\ge16m$. Since $s\ge d$, the long-side starts and
+ends are separated. The suffix and $Y$ give one $m$-nest, and $Z$
+and the prefix give the other. This proves the asserted exclusion.

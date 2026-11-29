@@ -1,0 +1,69 @@
+\subsection{A six-edge matching against a seven-vertex path}
+\label{sec:seven-local}
+
+\begin{lemma}\label{lem:seven-low-windows}
+In an avoiding coloring at $n=32$, two disjoint shallow 15-vertex
+intervals cannot both have maximum increasing blue path order at most five.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Delete the two unused vertices and read the two intervals as
+$0,\ldots,14$ and $15,\ldots,29$ on the resulting circle. Either
+distribution of the unused vertices gives this same cyclic order.
+The supplemental proof checker constructs a necessary formula as follows.
+
+Each undirected edge has one color variable. At each of the ten openings
+$0,3,\ldots,27$, assign the vertices increasing blue path ranks in
+$\{1,\ldots,6\}$; every forward blue edge increases the rank. On every
+clockwise interval record red nests of sizes one through five. A nest
+persists when an endpoint is added, and a red outer edge encloses
+any nest in the strict interior. Forbid enclosing a five-nest.
+On each designated 15-list forbid the three mirror pairs on any six
+selected vertices from being simultaneously red.
+
+Give the vertices of each list local forward and backward ranks $F,G$
+in $\{1,\ldots,5\}$. Each forward blue edge increases $F$ and
+decreases $G$, and $F(v)+G(v)\le6$. Between lists $ij$ must be red
+if $F(i)+G(j)\ge7$ or $F(j)+G(i)\ge7$, by concatenation at the
+appropriate join. In either direction each rank level has size at most
+five by shallowness and at most two levels are full by Corollary~\ref{cor:almost-cover}.
+At any division of a list into a prefix and suffix, a full level in the
+prefix and a full level in the suffix, even from opposite rank directions,
+would be two physically separated full antichains. Theorem~\ref{thm:full-levels}
+excludes this. These antichain results apply to the original intervals
+on the 32-cycle. All variables can be assigned their indicated actual
+values if the hypothesized configuration exists.
+
+The standalone checker in the supplement regenerates 69,011 clauses on
+9,826 Boolean variables and checks a positive-hint LRAT derivation of
+the empty clause. It verifies 18,997 additions using 795,172 antecedent
+references. The accompanying signed record describes the unary rank
+encoding and the prefix and suffix counts.
+\end{proof}
+
+\begin{theorem}\label{thm:seven-local}
+$\Rc(\NM_{12},\MP_7)=32$.
+\end{theorem}
+\begin{proof}
+The even lower construction has 31 vertices. Suppose that 32 vertices
+admit an avoiding coloring. Label a 15-window $-1$ if it is heavy,
+$1$ if shallow and containing a blue six-path, and $0$ otherwise.
+Disjoint heavy windows give a cyclic six-nest. Increasing six-paths in disjoint windows
+give two red three-nests by reverse-pairing the last triple of either
+with the first triple of the other: any blue pair joins at least
+$6+6-4=8$ vertices. Lemma~\ref{lem:seven-low-windows} therefore ensures
+disjoint windows always have different labels.
+
+Consecutive windows of labels $-1$ and $1$ would leave a shallow
+16-window $J$ with a blue six-path $X$ increasing in its complement. Its blue height is at
+most five. At least $16-2\cdot5=6$ vertices of $J$ start a three-path,
+and at least six end one. Each such start has forward rank at most
+three, so every end is red to every later such start. Cut just after
+the third start. If fewer than three ends follow the cut, at least
+four ends lie before or at the cut and three starts lie strictly after.
+Reverse-pairing three of each contradicts shallowness. Thus three starts
+precede three ends. The first and last triples of $X$ respectively start
+and end four-paths, giving complete red cross pairs with the appropriate
+triples of $J$ at the two joins. This gives two disjoint red three-nests.
+Consecutive labels $-1,1$ are therefore impossible, contradicting
+Lemma~\ref{lem:sliding-sign} since $2\cdot15+1\le32$.
+\end{proof}

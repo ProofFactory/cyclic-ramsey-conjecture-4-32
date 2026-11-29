@@ -1,0 +1,65 @@
+\subsection{Cycle structure after deleting a core cover}\label{sec:critical-cycles}
+Let $d=2m-1$, $q=b-1\ge5$. An odd-row critical coloring on $N=dq$
+vertices avoids a red $d$-nest and a blue $(q+1)$-path.
+\begin{proposition}\label{prop:critical-cycles}
+At every opening of such a coloring all $q$ blue path ranks have size $d$
+in each direction. The first clockwise blue neighbors partition the
+vertices into $d$ blue cycles, each with $q$ vertices in clockwise order.
+At any opening the ending rank of a vertex is its index in its cycle
+when that cycle is listed from the opening.
+\end{proposition}
+\begin{proof}
+Choose any four rank values, allowing empty levels. Apply
+Lemma~\ref{lem:four} to their induced word at that opening. Each of its
+two nests covers at most $2(d-1)$ vertices, so these four ranks contain
+at most $4d$. Their mean total over four-subsets is $4N/q=4d$, hence
+every four-subset attains equality. Comparing subsets with three common
+ranks shows that any two levels have equal size. The condition $q\ge5$
+provides the three other ranks. Reversing the order proves the assertion
+for starting ranks, since the matching and the path are reversible.
+
+Let $a_x$ be the advance to the first clockwise blue neighbor, assigning
+$a_x=N$ to a vertex with no blue neighbor. Then $[x,x+a_x)$ consists
+exactly of the last positions of lists in which $x$ has starting rank
+one. Coverage is $d$ everywhere, so $\sum_x a_x=dN$. One interval
+starts at each position, hence one ends there, counting a full-circle
+interval once at each of its coincident boundaries. Thus
+$x\mapsto x+a_x\pmod N$ is a permutation. The sum of $q$ successive
+advances from any vertex is at least $N$, for a smaller sum would be a
+blue path of $q+1$ distinct vertices. This also holds for a full-circle
+advance. By bijectivity, the average of these sums is $qd=N$. Every sum
+is $N$. A full-circle step is now impossible, and every orbit closes
+after precisely $q$ positive advances. From any opening the $q$ ordered
+vertices of each orbit form an increasing path and have strictly
+increasing ending ranks in $[q]$, proving the index assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:covered-arcs}
+Consider a shortest oriented core chord $uv$ in an avoiding coloring
+at order $dq+2$, and suppose no core chord crosses it. In the critical
+coloring obtained by deleting $u,v$, some one of the $d$ cycles misses
+the short open arc $L=(u,v)$ entirely. On each open arc some cycle
+occurs at most twice. If $q\ge d$ as well, the long open arc $M=(v,u)$
+contains a member of every cycle.
+\end{corollary}
+\begin{proof}
+As established in Section~\ref{sec:even}, $u,v$ cover the core in this
+case and their deletion is odd-row critical. Each inserted endpoint is
+red to the next and previous old vertex of each cycle: a blue edge
+would append or prepend it to a clockwise path on all $q$ vertices of
+that cycle. The first occurrences of the cycles from an opening form
+a red clique, since they have the same ending rank. If $L$ contains
+every cycle, these $d$ vertices and $u$ would form a red clique of size
+$2m$ inside the shallow list $[u,v)$. If every cycle occurs at least
+three times in one open arc, its first, second and third occurrences
+give three disjoint full rank antichains there. Any increasing path
+between old vertices in this arc stays in the deletion. Hence these
+are antichains in the ambient reachability order of this shallow arc,
+contrary to Corollary~\ref{cor:almost-cover}.
+
+If both arcs miss a cycle, there is one whole $q$-cycle in each.
+List these as $P_1,\ldots,P_q$ and $Q_1,\ldots,Q_q$. A blue $P_iQ_j$
+would give a path of order $i+q-j+1$ or $j+q-i+1$ at the two joins.
+At least one reaches $q+1$. Thus every cross edge is red, giving a
+red $q$-nest in the deletion. For $q\ge d$ this is impossible.
+\end{proof}

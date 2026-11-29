@@ -1,0 +1,82 @@
+\subsection{One fewer cross edge at each join}\label{sec:shell-tail}
+
+\begin{theorem}\label{thm:shell-tail}
+Let $k=2m$ and $r=2m-1$. Then
+$\Rc(\NM_{4m},\MP_b)=r(b-1)+2$
+for $b\ge12$ if $m=3$, for $b\ge17$ if $m=4$,
+and for $b\ge6m-8$ if $m\ge5$.
+\end{theorem}
+\begin{proof}
+The lower coloring is the one in Proposition~3.9 of \cite{kpy}.
+By Theorem~\ref{thm:balanced-tail} it suffices to exclude an avoiding
+coloring at the three families of boundary values in the table below.
+
+Use the balanced pair of disjoint light intervals from that theorem.
+Let $N=\lfloor(r(b-1)+1)/2\rfloor$ be the smaller of their orders.
+If their starting and ending rank bands separate on both intervals,
+the two joins already give a cyclic red $2m$-nest. Choose an interval
+$S$ on which separation fails, with longest blue path order $t$.
+Write $a\ge c$ for the widths of its two bands, each chosen minimally
+to contain $m$ vertices. Then $t\le a+c+2m-4$ and $a,c\le m$.
+The top $a-1$ levels in the direction of width $a$ contain at most
+$m-1$ vertices. By Theorem~\ref{thm:full-levels} at most two levels
+are full, also for starting ranks by reversal. Hence
+\[
+ N\le |S|\le(r-1)(t-a+1)+m+1,\qquad
+ t-a+1\le c+2m-3\le3m-3.
+\]
+
+Let $T$ be the other interval and $s$ its longest blue path order.
+The integer $j$ in the table specifies the width $w=s-j$ of the two
+bands to be used in $T$. Write $P$ for the smaller of their populations.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$m$ & $b$ & $N$ & $j$ & $s\le$ & $w\le$ & $P\ge$ \\
+\midrule
+$3$    & $12$   & $28$          & $5$    & $7$    & $2$   & $6$ \\
+$\ge4$ & $6m-7$ & $r(3m-4)$     & $3m-4$ & $4m-6$ & $m-2$ & $3m-6$ \\
+$\ge5$ & $6m-8$ & $r(3m-5)+m$   & $3m-5$ & $4m-7$ & $m-2$ & $4m-7$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the three rows, $N-(r-1)(3m-4)-m-1$ is respectively
+$4$, $2m-5$, and $m-4$, all positive. Thus $t-a+1=3m-3$,
+which forces $a=c=m$ and $t=4m-4$. Each direction on $S$ has
+exactly $m-1$ vertices on its top $m-1$ levels, one per level.
+These narrower bands separate since $t>2(m-1)+2m-4$.
+
+To verify the table bounds, $N\le |T|\le(r-1)s+2$ gives
+$s>j$ and $s\ge2m$ in each row. Also $t\ge2m$. If
+$t+s-b\ge2m-2$, the final $m$ vertices of a longest path in $S$ pair
+in reverse order with the first $m$ of a longest path in $T$,
+all red: a blue pair would join at least $t+s-2(m-1)\ge b$ vertices.
+The reverse join uses the other ends of the two paths and is disjoint.
+These nests would give the forbidden matching, so $s\le b+2m-3-t$.
+This gives the displayed bounds for $s$ and $w$. At most $j(r-1)+2$
+vertices lie outside either selected band in $T$, giving the stated
+lower bounds for $P$.
+
+The separation margin in $T$ is
+$s-(2w+2m-4)=2j-s-2m+4$, at least $1$, $2$, and $1$ in the
+three rows. The minimum rank sum across either join exceeds or equals
+$b$, since
+\[
+ t+s-b+2-\bigl((m-1)+w\bigr)
+   =t-b+3-m+j
+   \in\{1,2\}
+\]
+with values $1,2,2$, respectively. Thus each selected band is
+red-complete to its partner. The last two columns also give $P\ge m+w$.
+
+At the join in order $S,T$, pair the $m-1$ selected vertices of $S$
+with the last $m-1$ vertices of the selected band in $T$, in reverse
+order. At least $w+1$ vertices of that band lie inside the innermost
+chord. Two have the same rank and give an additional red edge.
+At the join in order $T,S$, use the first $m-1$ vertices of the
+selected band in $T$ instead. We obtain two linear red $m$-nests;
+the established separations put them on disjoint intervals. Their
+union is a cyclic red $2m$-nest.
+\end{proof}

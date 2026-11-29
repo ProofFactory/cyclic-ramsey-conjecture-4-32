@@ -1,0 +1,28 @@
+\subsection{Two blocking thresholds at a reversed pair}\label{sec:cyclic-bands}
+
+Let $K(x,h)=\max\{0,1+\lfloor(x-h)/2\rfloor\}$. A reversed pair of rank
+witnesses in one light interval gives blue path tests in both circular
+directions, at different thresholds.
+\begin{lemma}\label{lem:cyclic-separation}
+Let $t$ be the maximum blue path order in a light interval. For a starting
+band of width $a$ and an ending band of width $c$ put $g=t-a+1$ and
+$f=t-c+1$. Every vertex of the starting band precedes every vertex of the
+ending band if
+\[
+ \min(f,g)\ge m,\qquad f+g-1>t,\qquad K(f+g,t+1)+K(f+g,b)\ge m.
+\]
+\end{lemma}
+\begin{proof}
+Suppose an ending witness $P_1,\ldots,P_f$ finishes no later than a
+starting witness $Q_1,\ldots,Q_g$ begins. If their endpoints coincide,
+concatenation gives $f+g-1>t$. Otherwise the two paths occur in order
+$P,Q$. For $0\le i<K(f+g,t+1)$ the edge $P_{f-i}Q_{1+i}$ is red,
+since a blue edge would concatenate at least $t+1$ vertices within
+the interval. For $0\le j<K(f+g,b)$ the edge $P_{1+j}Q_{g-j}$ is red:
+starting at $Q_1$ and going clockwise through the seam would give at
+least $b$ vertices. Take initial segments of the two index ranges
+with sizes totaling $m$. Since $f,g\ge m$, all endpoints are distinct,
+and in the list $P,Q$ the latter chords enclose all the former chords.
+They give a linear red $m$-nest.
+\end{proof}
+

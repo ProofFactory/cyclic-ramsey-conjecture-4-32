@@ -1,0 +1,135 @@
+\subsection{Full antichains in an interval of bounded nesting depth}
+Throughout this subsection let \(d=2m-1\), \(q=b-1\), and suppose the
+coloring on \(n\ge dq+2\) vertices contains neither a red cyclic
+\(2m\)-nest nor a blue cyclic \(\MP_b\). Let \(S\) be any cyclic
+interval, read linearly in clockwise order, of red nesting depth at
+most \(m-1\). Its complement \(C\) is read in the same direction.
+Order \(S\) by reachability along increasing blue paths, allowing
+equality. Its width is at most \(d\), since an antichain is a red
+clique and a \(2m\)-clique gives a linear \(m\)-nest. Call a
+\(d\)-element antichain full.
+
+\begin{theorem}\label{thm:full-levels}
+There are no two full antichains \(K_1,K_2\) with every vertex of
+\(K_1\) strictly before every vertex of \(K_2\) in \(S\).
+\end{theorem}
+\begin{proof}
+Suppose such antichains exist. Use \(\downarrow K\), \(\uparrow K\) for
+the downward and upward closures in the reachability order, including
+\(K\), and put
+\[
+ S^-=\downarrow K_1,\qquad
+ S^0=(\uparrow K_1)\cap(\downarrow K_2),\qquad
+ S^+=\uparrow K_2 .
+\]
+Every vertex compares to some member of each \(K_i\), by the width
+bound. In particular every member of \(K_1\) is below a member of
+\(K_2\) and every member of \(K_2\) is above a member of \(K_1\).
+The three sets cover \(S\). The first two intersect exactly in
+\(K_1\) and the last two exactly in \(K_2\). The first and last are
+disjoint: every \(S^-\) vertex is at or before the last vertex of
+\(K_1\), and every \(S^+\) vertex is at or after the first of \(K_2\).
+
+Consider successively larger prefixes \(P'\) of \(C\). If one gives a
+linear red \(m\)-nest in the list \(S^+,P'\), take its shortest possible
+length \(U\). The empty prefix cannot suffice. With \(T\) the suffix
+following \(P'\), the list \(T,S^-\) has red depth at most \(m-1\):
+its supporting interval is disjoint from the interval carrying the
+first nest, and two such nests would join into a cyclic \(2m\)-nest.
+Omit the last vertex of \(P'\) and call the shortened prefix \(P\).
+Then \(S^+,P\) also has depth at most \(m-1\) by minimality. If no
+prefix \(P'\) suffices, set \(P=C\), \(T=\varnothing\), without an
+omission. In both cases the three lists
+\[
+                    (T,S^-),\qquad S^0,\qquad(S^+,P)
+\]
+have red depth at most \(m-1\).
+
+Take the blue reachability order within each list. By Dilworth's
+theorem each partitions into \(d\) chains, since each antichain is a
+red clique. The first and middle contain the full antichain \(K_1\);
+a blue path between its distinct members in either list would be a
+blue path in the original \(S\). Likewise \(K_2\) remains an antichain
+in the middle and last lists. Each first chain therefore ends at one
+\(K_1\) vertex, and each last chain begins at one \(K_2\) vertex.
+The middle chains each run from a member of \(K_1\) to a member of
+\(K_2\), pairing the two antichains bijectively. These assertions about
+chain endpoints follow from the defining closures and incomparability
+within \(K_1,K_2\).
+
+Join chains at their shared vertices. Before any refinement, the \(d\)
+resulting lists cover at least \(n-1\) vertices exactly once. Each list
+refines to a blue path by inserting witnesses for consecutive
+comparabilities. Within one joined list the witnesses fit in cyclic
+order: first \(T\), then \(S\) in its original order through the two
+anchor vertices, then \(P\), which precedes \(T\) in \(C\).
+The three pieces of that path meet only at their successive anchors.
+Refinements of \emph{different} chains may use common vertices. Since
+\(n-1>dq\), one list already has \(q+1\) vertices before refinement,
+or more. Its blue path gives the contradiction.
+\end{proof}
+
+The two-vertex transversal below is a special case of the classical chain--antichain packing theory of Greene~\cite{greene}. We include an elementary argument to exhibit how the geometric separation gives the required packing hypothesis.
+\begin{corollary}\label{cor:almost-cover}
+There are no three vertex-disjoint full antichains in \(S\).
+At most two vertices meet all its full antichains. Consequently
+\(d-1\) chains of the ambient reachability poset cover all but at most
+two vertices of \(S\).
+\end{corollary}
+\begin{proof}
+If three disjoint full antichains exist, restrict the ambient
+partial order to their \(3d\) vertices, keeping all previously
+existing comparabilities. Each chain meets each antichain at most once.
+Thus the height is at most three, and the three height levels have
+exactly \(d\) vertices apiece by width. The heights are longest-chain
+lengths ending at each vertex in this restricted order. A blue edge
+in increasing physical order strictly increases these labels.
+
+Let \(c\) be the median position of the second height level, a red
+\(d\)-clique. A vertex of height one after \(c\), together with the
+whole second level, would give a linear red \(m\)-nest: its mirror
+in the unique full linear nesting of these \(2m\) positions is
+an earlier higher vertex, forcing red, and all other pairs lie in the
+clique. Similarly every vertex of height three lies after \(c\).
+The first and third levels are full antichains in the ambient order
+with all of the first before all of the third, contradicting
+Theorem~\ref{thm:full-levels}.
+
+It remains to find two vertices meeting all full antichains. If there
+are none, nothing needs to be deleted. Otherwise fix a partition into
+\(d\) chains. Each full antichain is a tuple picking one entry on each
+chain. This tuple family is closed under coordinatewise minimum and
+maximum. Indeed, if the chosen minimum on chain \(i\) were below the
+chosen minimum on chain \(j\), take the original tuple supplying that
+entry on chain \(i\). Its own entry on chain \(j\) is at least the chosen
+minimum, contradicting its being an antichain. Reverse the order for
+the maximum.
+
+Let \(a,z\) be the coordinatewise minimum and maximum tuples of the
+whole family. A common coordinate is a single vertex meeting every
+tuple. Otherwise, suppose that no pair \(\{a_i,z_j\}\) meets every tuple.
+For each \(i,j\) choose \(x^{ij}\) with \(x^{ij}_i>a_i\) and
+\(x^{ij}_j<z_j\). At fixed \(i\) take the minimum over \(j\).
+The result is still strictly above \(a_i\) at coordinate \(i\) and is
+strictly below \(z\) in every coordinate. Taking the maximum of these
+tuples over \(i\) gives a tuple strictly between \(a\) and \(z\) in
+every coordinate. These three tuples are disjoint full antichains, a
+contradiction. Delete the pair thus proved to exist and apply Dilworth
+to the remaining restricted poset of width at most \(d-1\). Its
+comparabilities are those of the ambient interval; refining its
+chains may use deleted vertices.
+\end{proof}
+
+In particular at most two forward rank levels are full, and the same
+holds for backward ranks. A shallow interval of maximum increasing
+blue path order \(t\) thus has size at most \((d-1)t+2\). If two
+disjoint shallow intervals of respective path maxima \(p,s\) cover
+\(d(b-1)+1\) vertices, summing the two bounds gives
+\[
+               b\le (d-1)E+d+3,\qquad E=p+s-b .
+\]
+This applies in particular to the two shortest-core intervals. Every
+zero-excess configuration is thereby excluded at \(b\ge2m+3\), and
+every excess-one configuration at \(b\ge4m+1\).
+
+\paragraph{An obstruction on a single interval.} The difference between two and three full levels is genuine for a shallow list. Take the binary word $1^{d-1}\,2\,1\,2^{d-1}$ with an edge blue precisely when its letters strictly increase in the fixed order. The two letters give the actual two full ranks. Their supports interleave. One same-letter edge of each type cannot form nested edges: the span of either letter contains just one vertex of the other letter. The only red mixed pair is the adjacent inversion, and no red edge encloses it. The linear red depth is therefore $m-1$. Its only full antichains are the two letter classes (the only mixed antichain with both letters has size two). They are disjoint as sets, so meeting both requires two deletions. This is an ordered example for the local statement; the complete cyclic hypotheses retain additional information.

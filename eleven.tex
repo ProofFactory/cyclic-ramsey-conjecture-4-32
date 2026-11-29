@@ -1,0 +1,52 @@
+\subsection{Adjacent half intervals at matching size six}
+
+\begin{corollary}\label{cor:nm12-eleven}
+For every $b\ge11$, $\Rc(\NM_{12},\MP_b)=5b-3$.
+In particular, $\Rc(\NM_{12},\MP_{11})=52$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:shell-tail} only $b=11$ remains. The known lower
+coloring has 51 vertices. Suppose there is an avoiding coloring on 52.
+Here a light interval has linear red nesting depth at most two.
+
+We first claim that any disjoint light intervals of orders 25 and 26
+have respective longest blue path orders $(6,8)$. Write $(p,s)$ for
+these two orders. By Theorem~\ref{thm:full-levels}, five rank levels
+contain at most $5\cdot4+2=22$ vertices in either rank direction on
+either interval. Thus $p,s\ge6$. If $p+s\ge15$, take longest paths on
+the two intervals. At each join the last three vertices of one path
+pair with the first three of the other in reverse order: a blue pair
+would join at least $p+s-4\ge11$ vertices. The two red three-nests are
+disjoint, which is impossible. Hence $p+s\le14$.
+
+In a list of order at least 25 and blue maximum $t\in\{6,7,8\}$,
+the highest $t-5$ rank levels contain at least three vertices in either
+direction. For $t=6,7$ the starting and ending bands separate because
+$t>2(t-5)+2$. Thus if both maxima were at most seven, the two joins
+of these lists, whose orders sum to $51=5(11-1)+1$, would give two
+disjoint three-nests. The remaining maxima are six and eight.
+If the 26-interval had maximum six, its top level alone would have
+at least $26-22=4$ vertices in each direction. Use that top level
+and the top two levels of the 25-interval with maximum eight.
+The two directions separate on each interval, and the threshold sum
+across either join is $6+7\ge11$. Thus two vertices of the 25-interval
+can be paired in reverse with two vertices of the opposite red clique.
+Use the last two clique vertices when the clique follows them and the
+first two when it precedes them. Two other clique vertices give an
+inner red edge. We again obtain two disjoint red three-nests.
+This proves the claim.
+
+No two light 26-intervals can now overlap in just one common endpoint.
+Omitting the shared vertex from the first forces the second to have
+maximum eight. Omitting it from the second instead forces its shortened
+maximum to be six, whereas removing an extreme vertex of a list lowers
+the longest blue path order by at most one.
+
+Write $A_i=[i,i+25]$ with indices modulo 52. Opposite half intervals
+cannot both be heavy, because their red three-nests would combine.
+If all halves are light, $A_0$ and $A_{25}$ contradict the preceding
+paragraph. Otherwise some half is heavy and its complement is light,
+so there is a transition from a heavy $A_i$ to a light $A_{i+1}$.
+The opposite half $A_{i+26}$ is light and shares just its first vertex
+with $A_{i+1}$, the same contradiction.
+\end{proof}

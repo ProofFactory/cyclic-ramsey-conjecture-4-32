@@ -1,0 +1,547 @@
+\documentclass[12pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+\usepackage[margin=1.02in,top=.85in,bottom=.86in]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17464C}
+\definecolor{secondary}{HTML}{435B60}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Checking the cyclic Ramsey proof}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{secondary}Cyclic nested matchings and monotone paths}
+\rhead{\small\sffamily\color{secondary}Human verification guide}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\heading}[1]{\section*{\sffamily\color{ink}#1}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{ink}#1}\par\nobreak}
+\newcommand{\cue}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\cyc}{R_{\mathrm{cyc}}}
+\newcommand{\NM}{\mathrm{NM}}\newcommand{\MP}{\mathrm{MP}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+{\small\sffamily\color{secondary}Research reading packet\hfill 27 November 2026}
+\heading{Checking the cyclic Ramsey proof}
+Place \(n\) vertices clockwise on a circle and color every pair red or blue. A
+blue monotone path \(\MP_b\) visits \(b\) distinct vertices clockwise within
+one turn, using the \(b-1\) edges between successive visits. A red nested
+matching \(\NM_{2k}\) pairs the first with the last of \(2k\) selected
+vertices, the second with the next-to-last, and so on, from a suitable
+opening of the circle. Extra edges among selected vertices are unrestricted.
+
+The least \(n\) forcing one of these two outcomes is
+\[
+ \boxed{\displaystyle\cyc(\NM_{2k},\MP_b)=
+ \begin{cases}
+ k(b-1)+1,& k\text{ odd},\\
+ (k-1)(b-1)+2,& k\text{ even}
+ \end{cases}
+ \qquad(k\ge1,\ b\ge3).}
+\]
+The first open entry of the \(\NM_6\) row in Table~20 of Ba\v{s}i\'c et al.\
+was \(b=10\). The formula gives \(3\cdot9+1=28\). The entries for
+\(3\le b\le9\) had already been determined.
+
+\sub{Where to verify each upper bound}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Matching & Path & Argument\\\midrule
+\(k=1,2\) & all \(b\) & Boundary edges (p.~\pageref{pg:degree})\\
+any \(k\) & \(b=3\) & Reflections and a blue matching (p.~\pageref{pg:degree})\\
+odd \(k\) & \(b\ge5\), \(b=4\) & Four ranks (p.~\pageref{pg:ranks}), degrees (p.~\pageref{pg:degree})\\
+even \(k\ge4\) & \(b\ge6\), \(b=5\) & Shallow intervals and sliding blocks (pp.~\pageref{pg:even}--\pageref{pg:five})\\
+even \(k\ge4\) & \(b=4\) & Degrees, triangle gaps and charges (pp.~\pageref{pg:gaps}--\pageref{pg:charge})\\\bottomrule
+\end{tabular}\end{center}
+
+\sub{Construct the coloring one vertex below the threshold}
+Set \(q=b-1\). For odd \(k\), color a pair on \(kq\) vertices red exactly
+when its shorter circular distance is less than \(k\). The middle edge of
+a \(k\)-nest has at least \(k-1\) selected vertices on either open side, so
+both distances are at least \(k\). A blue path with \(q\) steps would advance
+at least \(kq\) positions, exceeding one turn through distinct vertices.
+
+For even \(k\), start with this construction for \(k-1\) and insert a vertex
+whose incident edges are all red. If a red \(k\)-nest uses it, delete its
+edge. Otherwise delete any matching edge. The remaining red \((k-1)\)-nest
+would lie in the old circle. Blue paths use only old vertices. These constructions
+realize the lower bounds of Kucheriya--Petr--Yan, Proposition~3.9.
+
+\cue{Review status} The proof was developed and checked with AI assistance.
+Independent human reproof and rewriting are pending. The last page has
+exercises and a verification record.
+
+\clearpage
+\heading{A fixed rank word gives two cyclic nests}\label{pg:ranks}
+At one opening, label each vertex \(j\) by \(w_j\), the order (number of
+vertices) of its longest increasing blue path ending there. If \(i<j\)
+and \(w_i\ge w_j\), their edge is red, since a blue edge would extend the
+path at \(i\). This implication uses the original opening even when we
+later rotate a red matching.
+
+Assume no \(\MP_b\), so all ranks are in \([q]\). At \(n=kq+1\) with
+\(q\ge4\), the four largest classes contain \(N\ge4n/q>4k\) vertices.
+Keep them in position order and relabel their ranks \(1,2,3,4\) in
+increasing rank order, including empty classes if needed.
+
+\sub{Four cuts balance the two sides of each group}
+Choose \(0=t_0\le t_1\le\cdots\le t_4\le t_5=N\). Group \(i\) receives
+\(L_i\) letters of rank at least \(i\) from \((t_{i-1},t_i]\) and \(R_i\)
+letters of rank at most \(i\) from \((t_i,t_{i+1}]\). This assigns every
+letter to exactly one group. Holding neighboring cuts fixed, put \(t_i\)
+at the first position for which \(L_i-R_i\ge0\). The difference starts
+nonpositive, ends nonnegative and increases by one or two at each step.
+It therefore finishes at zero or one under this update.
+
+Moving either neighboring cut right can only delay this first admissible
+position. Starting with all four cuts at zero, update in index order and
+repeat. Each cut is nondecreasing and their integer sum is bounded.
+Eventually a full sweep leaves all four unchanged. Drop the one extra left
+vertex of each group if present, then pair the earlier and later vertices
+in opposite order. Every such pair is red.
+
+\sub{Work the word \(1134223413241\)}
+The four cuts after full sweeps are
+\[
+ (0,0,0,0)\to(0,0,0,11)\to(0,0,7,12)\to(0,4,9,12)\to(1,5,9,12).
+\]
+One more sweep fixes them. Entries below are positions in the word.
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}\toprule
+Group & Earlier positions & Later positions & Reverse pairs\\\midrule
+1 & 1 & 2 & \((1,2)\)\\
+2 & 3,4,5 & 6,9 & \((3,9),(4,6)\), dropping 5\\
+3 & 7,8 & 10,11 & \((7,11),(8,10)\)\\
+4 & 12 & 13 & \((12,13)\)\\\bottomrule
+\end{tabular}\end{center}
+
+\cue{Join rule} Two linear nests on disjoint clockwise intervals have an
+endpoint word \(UU^R VV^R\), where the letters name edges and the superscript
+reverses a word. Starting at \(U^R\) gives \((U^R V)(U^R V)^R\), one cyclic
+nest. In the table, groups 1 and 3 give \(AABCCB\), which rotates to
+\(ABCCBA\). Groups 2 and 4 also join. The resulting two nests cover
+at least \(N-4>4k-4\) vertices in total, so one has at least \(k\) edges.
+For \(k=3,b=10\), the four classes retain at least 13 vertices on 28.
+This proves the original upper bound.
+
+\clearpage
+\heading{Reflections, degrees and the short parameters}\label{pg:degree}
+Write \(D\) for maximum red cyclic nest size and \(d_v\) for blue degree.
+Index the vertices modulo \(n\). For each residue \(s\), all pairs with
+\(i+j=s\bmod n\) form one cyclic nest. Reflection \(i\mapsto s-i\)
+matches vertices from its two open semicircles in opposite orders.
+Vertices on the reflection axis contribute no edge. Counting red edges
+by residue gives \(|E_R|\le nD\).
+
+\sub{The three-vertex path and the two smallest matchings}
+Two blue edges meeting at a vertex form a cyclic \(\MP_3\), so the blue
+graph under avoidance is a matching. At \(n=2k+1\), every residue class
+has \(k\) pairs and at most \(k\) classes can contain a blue edge.
+This gives the odd upper bound. For even \(k\), take \(n=2k\).
+The \(k\) odd residues give perfect \(k\)-edge nests. To hit each, the blue
+matching would be perfect with one edge in each odd class. Summing endpoints
+modulo \(2k\) gives both \(k(2k-1)\equiv k\) from the vertices and
+\(1+3+\cdots+(2k-1)=k^2\equiv0\) from the classes. This is impossible.
+
+For \(k=1\), absence of a red edge makes the graph blue. For \(k=2\),
+on \(b+1\) vertices two disjoint red polygon sides already give a cyclic
+two-nest. Otherwise all red sides share a vertex if any are present,
+since the boundary cycle has length at least four. Remove a common
+vertex, or any one if all sides are blue. The remaining \(b\) consecutive
+vertices give a blue path.
+
+\sub{The four-vertex perimeter test}
+A cyclic four-tuple supports a blue \(\MP_4\) exactly when at least three
+perimeter edges are blue. Assume this is forbidden. For a blue edge \(vw\),
+let \(p,z\) be the first and last blue neighbors clockwise after \(v\), and
+\(I=[p,z]\). Each interior \(x\) of \(I\) is red to every distinct blue
+neighbor \(y\) of \(v\). If \(y<x\), use the path \(z,v,y,x\). If \(x<y\),
+use \(x,y,v,p\). Thus only \(pz\) could be blue within \(N(v)\). Deleting
+\(p\) gives a red clique in \(I\) of order \(d_v-1\).
+
+The only possible neighbor of \(w\) in \(I\) is the opposite endpoint \(u\)
+when \(w\) is an endpoint. Then \(v,u\) form the only blue pair in \(N(w)\),
+so dropping \(u\) gives an exterior red clique. Without an overlap one may
+drop an endpoint of the sole possible blue pair in \(N(w)\). If \(d_v=1\)
+use an empty first clique. Joining the two cliques' mirror matchings gives
+\[
+ D\ge \fl{(d_v-1)/2}+\fl{(d_w-1)/2}\ge (d_v+d_w-4)/2.
+\]
+At \(n=3k+1\) and \(D\le k-1\), the reflection count gives mean blue
+degree \(\bar d\ge n-1-2D\ge k+2\). A uniformly chosen blue edge has
+mean degree sum \(\sum_v d_v^2/|E_B|\ge2\bar d\) by Cauchy--Schwarz.
+One edge now forces \(D\ge k\). This proves the bound at \(b=4\) for odd \(k\).
+The even matching needs two fewer vertices, as shown on p.~\pageref{pg:gaps}.
+
+\clearpage
+\heading{Early starts and late ends on two shallow arcs}\label{pg:even}
+For the even matching write \(k=2m,\ d=2m-1,\ n=d(b-1)+2\), with \(m\ge2\).
+Suppose both targets are absent. Call a contiguous clockwise list
+\emph{heavy} if it contains a linear red \(m\)-nest, and \emph{shallow}
+otherwise. A linear nest uses the list's specified order. By the join rule
+two heavy lists cannot be disjoint. Any subinterval of a shallow list is shallow.
+
+\sub{Find the witnesses inside a single list}
+Take a shallow list on \(d(F-1)+m\) vertices, \(F\ge3\). We claim its
+first \(d\) vertices include \(m\) starts of increasing blue \(F\)-paths. Its last \(d\) similarly include \(m\) ends. These boundary blocks are
+disjoint because the list contains at least \(2d\) vertices.
+
+Delete the first \(d\) and compute the longest starting-path ranks inside
+the remaining suffix. Vertices of equal starting rank form a red clique,
+as a blue edge would extend the earlier vertex backwards from the later
+one. Such a clique has at most \(d\) vertices, since a clique of order
+\(2m\) contains a linear \(m\)-nest. In the suffix at most \(d(F-2)\)
+vertices have rank below \(F-1\), which leaves at least \(m\) starts of
+\((F-1)\)-paths. If \(m\) vertices in the first block did not start an
+\(F\)-path, they would be red to each of those \(m\) suffix starts. Pair
+the two sets in reverse order to contradict shallowness. Thus the first
+block has at least \(d-(m-1)=m\) successful starts. Reverse the list for ends.
+
+\sub{Slide a half-circle when \(b=2F\ge6\)}
+Here \(n\) is odd. Take \(h=(n+1)/2\), and slide a window of length \(h\).
+We need two disjoint shallow lists of size \((n-1)/2\).
+If every window is shallow, take two smaller disjoint lists. If every
+window is heavy, all their complements, of size \((n-1)/2\), are shallow.
+In the remaining case choose a heavy window immediately followed by a
+shallow one. Its complement is shallow and removing its first vertex
+from the heavy window leaves a subinterval of the following shallow one.
+This gives the two shallow lists.
+\[
+             (n-1)/2=d(F-1)+m.
+\]
+Take early starts and late ends in both lists. Every edge from a selected
+end in the first list to a selected start in the second is red because a blue
+edge would concatenate two paths on disjoint lists into \(F+F=b\) vertices.
+Reverse-pair \(m\) ends and starts at this join. Repeat at the other
+join, where the two paths together pass the numbering cut at most once. The
+two red nests have disjoint interval supports since the starts precede
+the ends within each list. Together they form a cyclic \(2m\)-nest.
+
+\cue{Try \(m=2,b=6\)} On 17 vertices the lists have eight vertices each.
+Removing the first three leaves five, of which at most three suffix vertices have
+starting rank one. Two vertices therefore start blue edges in the suffix,
+certifying two starts of three-paths in the initial triple by reverse pairing.
+
+\clearpage
+\heading{Unequal windows and a path through blocks}\label{pg:odd}
+Let \(b=2t+1\ge7\), \(d=2m-1\), and \(n=2dt+2\). Set
+\[
+                    S=d(t-1)+m,\qquad H=dt+m,\qquad S+H=n-1.
+\]
+Shallow lists of sizes \(S,H\) supply respectively \(m\) early starts and
+\(m\) late ends for paths of orders \(t,t+1\), by p.~\pageref{pg:even}.
+If the lists are disjoint, the two joins give red \(m\)-nests, since
+\(t+(t+1)=b\). How can the necessary lists fail to occur?
+
+Slide an \(H\)-window. If every such window is shallow, take any two
+disjoint lists of sizes \(S,H\), since the shorter is contained in a shallow
+window. If the status changes, take a heavy \(H\)-window immediately
+followed by a shallow one. The complement of the heavy one is a shallow
+\((S+1)\)-window. Its first vertex is the last of the new \(H\)-window.
+Delete that common vertex from the complement to get the desired pair.
+
+If all \(H\)-windows are heavy, every \((S+1)\)-window is shallow.
+Because \(S+1\ge2d\), so is every interval of at most \(2d\) vertices.
+On \(n-1\) consecutive vertices lay out \(b\) successive blocks of sizes
+\[
+                m,\ \underbrace{d,\ldots,d}_{b-2\text{ blocks}},\ m.
+\]
+A vertex is reachable if a blue path from the first block uses one
+vertex of each block through its own. All \(m\) first vertices are
+reachable. Given \(m\) reachable vertices in one block, \(m\)
+unreachable vertices in the next would be red to all of them. Reverse
+pairing gives a red \(m\)-nest within their adjacent union of length at
+most \(2d\). Consequently at least \(d-(m-1)=m\) are reachable in each
+interior block and at least one in the last. This forces a blue \(b\)-path.
+
+\sub{Where five vertices differ}
+At \(m=3,b=7\) these sizes are \(S=13,H=18,n=32\), and the seven blocks
+use \(3,5,5,5,5,5,3\) vertices. At \(b=5\) one would need the early-start
+argument for \(t=2\), when the first and last \(d\) vertices can overlap.
+Applying the block argument to \emph{every} placement of the five blocks
+\(m,d,d,d,m\) forces at least one heavy adjacent union in each placement.
+
+For \(b=5\), set \(c=3m-1,\ n=8m-2,\ h=n/2=2d+1\).
+Use inclusive arcs \(A_x=[x,x+c-1]\) and \(H_x=[x,x+2d-1]\) modulo \(n\).
+Starting at \(s\) and leaving out \(s-1\), the possible heavy unions,
+indexed from left to right, are
+\[
+                        A_s,\quad H_{s+m},\quad H_{s+m+d},\quad A_{s+m+2d}. \tag{*}
+\]
+The next page uses only these four alternatives and the fact that two
+heavy arcs must meet. You can check every disjointness claim at the
+smallest parameter \(m=2\) on a circle of 14 positions.
+
+\clearpage
+\heading{Five blocks force two disjoint heavy arcs}\label{pg:five}
+For each row \((*)\) on p.~\pageref{pg:odd}, select any heavy index
+\(f(s)\in\{1,2,3,4\}\). Same-index intervals shifted by \(h-1,h,h+1\)
+are disjoint since their lengths are at most \(2d=h-1\). In particular,
+the three integers
+\[
+ f(s)-f(s+h),\qquad f(s)-f(s+h+1),\qquad f(s+1)-f(s+h+1)
+\]
+are nonzero. If every adjacent change in \(f\) had magnitude at most
+one, consecutive differences in this display could not change sign.
+Then \(f(s)-f(s+h)\) would have constant sign around the circle, but
+its sum over \(s\) is zero. Thus some one-step slide changes the heavy
+index by at least two.
+
+For rows 0 and 1, the possible index changes of magnitude at least two
+are \(1\leftrightarrow3,\ 1\leftrightarrow4,\ 2\leftrightarrow4\).
+Compare their starts in \((*)\). The only intersecting pairs are \(3\to1\)
+at vertex \(m+d\), and \(4\to2\) at vertex \(m+2d\). In each case a
+short and a long interval meet just at an endpoint. The block sizes read the same backwards. Translate and, if needed,
+reflect so the short one ends at 0 and the long one begins at 0.
+We have heavy \(A_{5m}\) and \(H_0\).
+
+\sub{Three forced rows}
+In the last column each entry blocks a remaining choice in its original
+row order by being disjoint from that choice.
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}\toprule
+Start & Forced heavy & Blocking intervals & At \(m=2\)\\\midrule
+\(1\) & \(H_{3m}\) & \(A_{5m},A_{5m},H_0\) & \(H_6\)\\
+\(1-m\) & \(H_{2m}\) & \(H_{3m},A_{5m},H_0\) & \(H_4\)\\
+\(6m\) & \(A_{3m}\) & \(H_{2m},H_{3m},A_{5m}\) & \(A_6\)\\\bottomrule
+\end{tabular}\end{center}
+For example, the rejected intervals in the third row run clockwise from
+\(6m\) through \(m\), from \(7m\) through \(3m-1\), and from \(m+1\)
+through \(5m-2\). Checking their endpoints also works at \(m=2\).
+
+\sub{Move the short interval one step at a time}
+Suppose \(A_x,A_j\) are heavy, with clockwise separation
+\(\delta=j-x\in[d-1,c-1]\). Put \(s=x-1-m-2d\). The first row choice
+begins at \(x+c\) and misses \(A_x\) because \(2c\le n\). The second
+runs from \(x-2d-1\) to \(x-2\) and also misses \(A_x\).
+The third runs from \(x-d-1\) to \(x+d-2\). Its complement contains
+\(A_j\) because \(\delta\ge d-1\) and \(\delta+c\le n-d-1\).
+Only the fourth choice, \(A_{x-1}\), may be heavy, so it is.
+
+Start with \(x=3m,\ j=5m\). Then \(\delta=2m\in[d-1,c-1]\) for every
+\(m\ge2\). Repeat until the separation reaches \(c\). These two heavy
+\(c\)-intervals are disjoint, a contradiction. At \(m=2\) just one step
+forces \(A_5=[5,9]\) disjoint from \(A_{10}=[10,0]\) modulo 14.
+
+\clearpage
+\heading{Four path vertices and the gaps of a triangle}\label{pg:gaps}
+Return to \(b=4\), \(k=2m\ge4\). At \(n=3k-1=6m-1\), assume \(D\le k-1\)
+and no blue four-path. The reflection bound on p.~\pageref{pg:degree}
+gives \(\bar d\ge n-1-2(k-1)=k\). Only the extreme blue neighbors of a
+vertex could be blue-adjacent. Thus no vertex belongs to two blue triangles.
+
+On a blue edge \(uv\) with both endpoints outside all blue triangles,
+the \emph{entire} neighborhoods \(N(u),N(v)\) are red cliques on disjoint
+arcs. A blue pair in a neighborhood or the exceptional overlap with the
+other neighborhood's arc would produce a triangle
+(p.~\pageref{pg:degree}). For degree one use its singleton neighbor as
+the first arc. Hence
+\[
+           \fl{d_u/2}+\fl{d_v/2}\le k-1,\qquad d_u+d_v\le2k.
+\]
+If there is no blue triangle, the inequality on every blue edge and
+the mean edge degree sum \(\ge2\bar d\ge2k\) force equality throughout
+Cauchy--Schwarz. All degrees then equal \(k\), and evenness of \(k\)
+makes the two floors sum to \(k\). So there is a blue triangle.
+
+\sub{What an exterior vertex can see}
+The three vertices of a blue triangle bound three open gaps. A vertex
+in a gap is red to both bounding vertices, by the four-point perimeter
+test. It can be blue-adjacent only to the opposite triangle vertex.
+Call it a \emph{hole} of this triangle if it misses that vertex as well.
+
+If \(a,x,y,b,c\) occur in this order, where \(a,b,c\) form the triangle,
+a blue \(cx\) forces \(xy\) red by the path \(b,c,x,y\). A blue \(cy\)
+also forces \(xy\) red by \(x,y,c,a\). Thus both ends of any blue edge
+internal to a gap are holes. If there were at most two holes in the
+three gaps together, at most one internal blue edge \(uv\) could occur.
+
+\sub{How the gap sizes become rigid}
+Adjoin the left bounding vertex to each open gap, partitioning the
+circle into blocks of sizes \(s_1,s_2,s_3\). Alternatively adjoin the
+right bounding vertex to every gap. One choice gives every block a
+linear red nest of size \(p_i=\fl{s_i/2}\). Only the gap containing
+\(uv\) needs checking. If its block size is odd, discard \(u\) and
+mirror-pair the remaining red clique. If even, lift gap endpoints to
+integers \(a<b\). Mirror pairs have position sum \(a+b-1\) in the
+left-augmented block and \(a+b+1\) in the right-augmented one.
+At most one of these sums is \(u+v\).
+
+Two block nests are disjoint, so \(p_i+p_j\le2m-1\).
+Summing gives \(\sum p_i\le3m-2\). Since \(\sum s_i=6m-1\), all
+three \(s_i\) are odd and equality holds. Subtract any pairwise bound
+to see \(p_i\ge m-1\). The multiset of \(p_i\)'s is
+\(\{m,m-1,m-1\}\). Removing the anchors gives open gaps of sizes
+\(2m,2m-2,2m-2\).
+
+\clearpage
+\heading{Translate the triangle to force a third hole}\label{pg:translate}
+Suppose three anchor vertices have open gap sizes \(2m,2m-2,2m-2\),
+and every open gap has a red perfect reverse pairing. For any chord
+between two anchors, one open side is a single gap. Use an \(m\)-nest
+in the large gap and an \((m-1)\)-nest in a small gap on the opposite
+side of the chord. This is possible whether the single gap is large or
+small. A red chord \(e\) would give endpoint word \(ePP^ReQQ^R\).
+Opening at \(P^R\) gives a cyclic nest of size \(|P|+1+|Q|=2m\).
+Thus all three anchor chords must be blue.
+
+\sub{Why shifting the anchors preserves the argument}
+Assume the blue triangle on p.~\pageref{pg:gaps} had at most two holes.
+If its gaps are red cliques, move all anchors clockwise one step.
+Each new gap drops its first point and gains the old right anchor.
+That anchor has red edges to every old gap vertex, so the new gap is a
+red clique. Its full reverse pairing is red, making the translated
+triangle blue by the preceding paragraph.
+
+If an internal blue edge \(uv\) is present, take a linear lift of its
+gap \((a,b)\). Shift the anchors one step in the direction moving the
+midpoint \((a+b)/2\) away from \((u+v)/2\), choosing either direction
+on equality. Continue in this same direction. After \(j\ge1\) steps the
+mirror-pair sum is \(a+b+2j\) or \(a+b-2j\), respectively.
+It differs from \(u+v\) as long as both endpoints stay inside that gap.
+At each step the entering old boundary vertex is red to the old gap.
+Hence every internal blue edge after a shift already lay in the same
+gap before it. The red mirror pairings force the new triangle blue, so
+we can repeat the shift. Once \(u\) or \(v\) leaves the gap, all gaps
+are red cliques and we can continue indefinitely.
+
+\sub{Try a translation on eleven positions}
+Take \(m=2\), anchors \(\{0,5,8\}\), and suppose the only possible
+internal blue edge is \(23\). The initial large gap is \(1,2,3,4\).
+Its mirror sum equals \(2+3=5\). Moving clockwise breaks equality.
+The table displays the forced pairings in this gap after each shift.
+\begin{center}\small
+\begin{tabular}{@{}clcl@{}}\toprule
+Shift & Anchors & Large open gap & Mirror pairs\\\midrule
+0 & \(0,5,8\) & \(1,2,3,4\) & \(14,\ 23\) (possible blue \(23\))\\
+1 & \(1,6,9\) & \(2,3,4,5\) & \(25,\ 34\) (both red)\\
+2 & \(2,7,10\) & \(3,4,5,6\) & \(36,\ 45\) (both red)\\\bottomrule
+\end{tabular}\end{center}
+At shift one the new vertex 5 was the old boundary. At shift two the
+edge \(23\) has lost endpoint 2 from the open gap. These are conditional
+local deductions in a hypothetical avoiding coloring.
+
+All translates would be triangles. Their union covers the whole circle
+since one anchor alone visits every position. Distinct blue triangles
+are vertex-disjoint, so \(3\) would divide \(6m-1\). This contradiction
+proves that \emph{each blue triangle has at least three holes}.
+
+\clearpage
+\heading{Count the missing attachments twice}\label{pg:charge}
+Let \(t\ge1\) be the number of blue triangles, \(T\) their union and
+\(U\) the other vertices. Put \(y=k-t\). Disjointness gives \(y\ge1\)
+and \(|U|=3y-1\). Let \(B\) count pairs (triangle, exterior hole), so
+\(B\ge3t\). The blue degrees on a triangle sum to six for its three
+internal edges plus one for each attached exterior vertex. Summing over
+triangles gives \(\sum_{v\in T}d_v=t(n+3)-B\).
+
+For \(u\in U\), write \(x_u=d_u-k\), and let \(\delta_u=t-|N(u)\cap T|\)
+count the triangles \(u\) misses. Put \(h=\sum_{u\in U}\delta_u\le B\).
+The part of \(B\) missing from \(h\) consists of holes on other triangles.
+Writing \(d_U(u)=|N(u)\cap U|\) gives
+\[
+\begin{aligned}
+ d_U(u)&=y+x_u+\delta_u,\\
+ X:=\sum_{u\in U}x_u
+   &\ge nk-\big[t(n+3)-B\big]-(n-3t)k\\
+   &= B-2t\ \ge B/3>0.
+\end{aligned}
+\]
+The inequality uses \(\bar d\ge k\). We will now bound the same excess
+from above using only edges inside \(U\).
+
+\sub{First bound the largest surplus}
+Any blue \(uv\) inside \(U\) has \(x_u+x_v\le0\) by p.~\pageref{pg:gaps}.
+Choose a vertex of largest surplus \(a=\max_{u\in U}x_u>0\).
+It has at least \(y+a\) neighbors inside \(U\), all of excess at most
+\(-a\). All remaining vertices have excess at most \(a\). Thus
+\[
+ 0<X\le a\bigl(|U|-2(y+a)\bigr)=a(y-1-2a),
+ \qquad c:=\frac a{y+a}<\frac13 .
+\]
+
+\sub{Charge positive excess to its neighbors}
+Each \(u\) of positive excess \(x\) sends \(x/(y+x)\) along each of its
+\(d_U(u)\ge y+x\) blue edges within \(U\). It sends at least \(x\). Every
+recipient has negative excess \(-z\). A positive neighbor of that recipient
+has excess at most \(r=\min(a,z)\), so each payment is at most
+\(w=r/(y+r)\). Its receipt across at most \(y-z+\delta_u\) edges is bounded by
+\[
+                     w(y-z+\delta_u)\le z+c\delta_u
+\]
+since \(wy\le r\le z\), \(-wz\le0\), and \(w\le c\).
+This remains valid even when \(y-z<0\). Sum over recipients.
+Total positive excess is at most the total sent, which equals the total
+received. Subtract all negative deficits to get
+\[
+                    X\le c h\le c B < B/3 .
+\]
+This contradicts the first ledger. At \(h=0\) it already contradicts
+\(X>0\). Combining the cases proves the even four-path upper bound
+\(3k-1\), and completes the formula on the first page.
+
+\clearpage
+\heading{Reconstruct the proof on a blank circle}
+Cover the checkpoints while working. For each answer, specify the opening
+of the circle, any endpoints used twice, and the exact number of vertices
+in each proposed path or nest.
+
+\cue{1. Rank balancing} Hold \(t_1=1,t_3=9\) in the word on
+p.~\pageref{pg:ranks}. Why does the update put \(t_2=5\)? Recover the
+second cyclic three-nest. \emph{Checkpoint.} At \(t_2=4\), \(L_2=2,R_2=3\).
+At \(t_2=5\), \(L_2=3,R_2=2\). Groups 2 and 4 give
+\((3,9),(4,6),(12,13)\). The label word \(ABBACC\) rotates to \(CABBAC\).
+
+\cue{2. A four-point test} On the eight-position circle color just
+\(01,02,03,04,14,15,16,17\) blue. Check the four-point test and find
+the separated cliques for \(v=0,w=1\). \emph{Checkpoint.} Only
+\(0,1,x,y\) could support a four-path, with \(2\le x<y\). It would
+require \(x\ge4\) and \(y\le4\). Drop 1 from \(N(0)\), and 4 from
+\(N(1)\), obtaining \(\{2,3,4\}\) and \(\{5,6,7,0\}\).
+Deleting 0 from \(N(1)\) would leave 4 inside the first arc.
+
+\cue{3. Window orientation} At \(m=3,b=7\), find the common vertex of
+a newly shallow 18-window and the complement of its heavy predecessor.
+\emph{Checkpoint.} Write the predecessor \([0,17]\) and successor
+\([1,18]\). Deleting 18 from \([18,31]\) leaves the shallow 13-window
+\([19,31]\). Reverse-pair late ends with early starts at both joins.
+
+\cue{4. Five blocks} Repeat the three forced rows of p.~\pageref{pg:five}
+at \(m=2\), then find the final forced row. \emph{Checkpoint.} Starting
+at \(1,13,12\) forces \(H_6,H_4,A_6\). The row at 11 gives
+\(A_{11},H_{13},H_2,A_5\). The first two miss \(A_6\), the third misses
+\(A_{10}\), and the forced \(A_5\) also misses \(A_{10}\).
+
+\cue{5. Translate and count} Put the chord \(e=16\) into the example on
+p.~\pageref{pg:translate} after one shift. If it were red, exhibit
+four red pairs. Then verify the ledger when one triangle vertex misses
+an entire other triangle. \emph{Checkpoint.} Use \(25,34\) in the large
+gap, \(78\) in the gap \((6,9)\), and \(16\). A hole on a different triangle
+contributes one to \(B\) for that ordered (triangle, exterior vertex) pair
+and zero to \(h\). Only exterior vertices in \(U\) contribute to \(h\).
+
+\cue{6. Check a payment} In the ledger take \(y=8,a=3\). A recipient
+has \(x=-2\) and misses two triangles. Bound each receipt and the total.
+\emph{Checkpoint.} Its surplus-bearing neighbors have \(x\le2\), so each
+pays at most \(2/(8+2)=1/5\). Its \(8-2+2=8\) edges inside \(U\) give
+a total of at most \(8/5\). In the general ledger its allowed bound is
+\(2+(3/11)\cdot2\). The common coefficient \(3/11<1/3\) works for all
+negative vertices in this example.
+
+\sub{Human verification record}
+Reprove one parity branch without the packet, then rewrite its proof
+from your reconstruction. Record any unverified step by its ordered
+vertices, its claimed edge colors, or its exact inequality.
+\par\smallskip Reviewer \rule{.37\linewidth}{.35pt}\hfill Date \rule{.2\linewidth}{.35pt}
+
+\smallskip\small
+\textbf{Primary sources.} Ba\v{s}i\'c et al., Table~20 and Conjecture~4.32,
+\href{https://arxiv.org/abs/2604.16188v1}{arXiv:2604.16188v1}.
+Kucheriya--Petr--Yan, Theorem~3.3 and Proposition~3.9,
+\href{https://arxiv.org/abs/2611.08375v1}{arXiv:2611.08375v1}.
+Damnjanovi\'c et al., Section~4, Lemma~4.1 (endpoint sums),
+\href{https://arxiv.org/abs/2611.26896v1}{arXiv:2611.26896v1}.
+
+\end{document}

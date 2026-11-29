@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+% Fixed PDF metadata permits byte-for-byte rebuilds in the same TeX installation.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,graphicx,enumitem,microtype,xcolor}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Cyclic nested matchings and paths}\fancyhead[R]{\small Research manuscript}\fancyfoot[C]{\thepage}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Rc}{R_{\mathrm{cyc}}}
+\newcommand{\NM}{\mathrm{NM}}
+\newcommand{\MP}{\mathrm{MP}}
+\newcommand{\Core}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={ProofFactory},pdftitle={Nested matchings against monotone paths in cyclic Ramsey theory}}
+\title{Nested matchings against monotone paths\\in cyclic Ramsey theory}
+\author{ProofFactory}
+\date{27 November 2026\quad$\cdot$\quad Research manuscript}
+\begin{document}
+\begin{center}
+{\LARGE Nested matchings against monotone paths\\[3pt]in cyclic Ramsey theory\par}
+\medskip
+{\large ProofFactory\par}
+\smallskip
+{\small 27 November 2026\quad$\cdot$\quad Research manuscript}
+\end{center}
+\begin{abstract}
+We determine the cyclic Ramsey numbers of nested matchings against
+monotone paths, proving Conjecture~4.32 of Bašić, Damnjanović,
+Stevanović and Stošić. For a matching with $k$ edges and a path on
+$b\ge3$ vertices, the number is $k(b-1)+1$ when $k$ is odd and
+$(k-1)(b-1)+2$ when $k$ is even. The lower bounds are due to
+Kucheriya, Petr and Yan. For the upper bounds we combine path ranks
+and linear nests on disjoint arcs. For four path vertices and even
+$k$, translating a blue triangle forces at least three vertices to
+miss all three of its vertices. A degree count on the remaining
+vertices then rules out an avoiding coloring. The proof is analytic
+at every parameter. We also classify the critical colorings for the
+three-edge matching.
+\end{abstract}
+
+\section{Statement and previous results}
+Put the vertices of a complete graph in a clockwise order. An embedding
+preserves this order up to rotation and requires only the edges of the
+target. A monotone path $\MP_b$ visits $b$ distinct vertices in
+clockwise succession for less than one turn. The matching $\NM_{2k}$
+has $k$ edges. At a suitable opening of the circle its endpoint labels
+read $UU^R$, where $U$ has $k$ distinct letters and $U^R$ is its
+reversal. We call such a matching a cyclic $k$-nest. In a
+\emph{linear} nest the selected endpoints must read $UU^R$ in the
+given linear order, without rotating the list.
+Write $\Rc(F,G)$ for the least order at which every red--blue coloring
+contains a red $F$ or a blue $G$.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge1$ and $b\ge3$,
+\[
+\Rc(\NM_{2k},\MP_b)=
+\begin{cases}
+ k(b-1)+1, & k\text{ odd},\\
+ (k-1)(b-1)+2, & k\text{ even}.
+\end{cases}
+\]
+\end{theorem}
+Bašić et al.\ proposed this formula with matching order $a=2k$
+\cite[Conjecture 4.32]{basic}. Kucheriya, Petr and Yan proved both
+numerical lower bounds \cite[Proposition 3.9]{kpy}. Their Theorem~3.3
+settles the column $b=3$, since a three-vertex path is a cyclic
+three-vertex star. Their Theorem~3.8 concerns a fixed linear order.
+The endpoint-sum argument used below also occurs in
+\cite[Section 4]{dfmm}. Both targets have reflection symmetry, and
+the dihedral computations in \cite[Section 2]{dd} restrict attention
+to pairs with an asymmetric target.
+
+Table~20 of \cite{basic} already gives the $\NM_6$ entries for
+$b=3,\ldots,9$. For the rest of this row Theorem~\ref{thm:main}
+gives $3b-2$, beginning with 28 at $b=10$.
+For $\NM_{12}$ the entries at $b=5,6,7$
+in that table are $\ge22$, $\ge26$ and blank; their exact values
+are 22, 27 and 32. At $b=4$ the table gives $\ge23$ for
+$\NM_{16}$, whose exact value is 23. The first four-path value beyond
+our previous finite proofs is $\Rc(\NM_{24},\MP_4)=35$.
+For the three-edge matching we additionally determine the critical
+colorings on the fixed labeled circle.
+
+\paragraph{The lower colorings.}
+Write $q=b-1$. For odd $k$, on $kq$ vertices color an edge red
+when its shorter circular distance is less than $k$. In a cyclic
+$k$-nest the middle chord has at least $k-1$ selected vertices on
+each open side and has distance at least $k$. A blue path with $q$
+steps would advance at least $kq$ places. For even $k$, insert a
+universal red vertex into this construction for the odd parameter
+$k-1$. Deleting its incident edge from a red $k$-nest, or any
+edge if it is unused, would leave a forbidden $(k-1)$-nest. Blue
+paths stay in the old circle. This realizes the published numerical
+lower bound. For $b\ge4$ the inserted vertex has larger red degree
+than any vertex of the even coloring exhibited in Proposition~3.9
+of~\cite{kpy}.
+
+\paragraph{Joining two nests.}
+Two linear nests on disjoint clockwise intervals, with successive
+endpoint words $UU^R,VV^R$, give a single cyclic nest. Starting at
+$U^R$ produces $(U^RV)(U^RV)^R$. All applications below use
+disjoint supporting intervals.
+
+\paragraph{Small parameters.}
+For $k=1$ the claim is immediate. For $k=2$, at order $b+1$ two
+disjoint red boundary edges already form a cyclic two-nest. Otherwise
+all red boundary edges share a vertex if there are any, since a cycle of
+length at least four has no triangle. Delete that vertex, or any
+vertex when all boundary edges are blue, and the remaining $b$
+successive vertices are joined by blue edges.
+
+For $b=3$ the blue graph is a matching whenever it avoids a cyclic
+three-path. Take $n=2k$ with $k$ even, and number the vertices
+modulo $2k$. For each odd residue $s$ the reflection $i\mapsto s-i$
+has no fixed vertex and gives a perfect cyclic $k$-nest. Blocking
+each of these $k$ edge-disjoint nests requires a perfect blue matching
+using every odd residue exactly once. The sum of the endpoints of
+the blue edges is then both $k(2k-1)\equiv k$ and
+$1+3+\cdots+(2k-1)=k^2\equiv0\pmod{2k}$, which is impossible.
+The odd case of this column is proved in Section~\ref{sec:odd-four}.
+
+\section{Odd matching size and four ordered ranks}\label{sec:four-ranks}
+Fix an opening of the circle. Give vertex $j$ the length in vertices of a longest forward blue path ending at $j$. With no blue $\MP_b$ these ranks lie in $[q]$. A pair of positions $u<v$ with ranks $w_u\ge w_v$ is forced red: a blue edge would extend the path. Keep this opening fixed when deciding which pairs are red; their nesting can be tested from any opening.
+\begin{lemma}\label{lem:four}
+In every word of length $N$ on four ordered letters there exist at most two vertex-disjoint cyclic nests of weak inversions whose union covers at least $N-4$ positions.
+\end{lemma}
+\begin{proof}
+Choose integer cuts $0=t_0\le t_1\le\cdots\le t_4\le t_5=N$. For $1\le i\le4$, let $L_i$ count the letters at least $i$ in $(t_{i-1},t_i]$ and $R_i$ the letters at most $i$ in $(t_i,t_{i+1}]$. With the neighbors fixed, update $t_i$ to the first cut for which $L_i\ge R_i$. The difference starts nonpositive, ends nonnegative, and rises by one or two when a letter passes the cut. At the chosen cut it is zero or one. Increasing either neighbor can only delay this first nonnegative difference: the earlier endpoint removes possible left contributions, and the later endpoint adds possible right contributions.
+
+Start all interior cuts at zero and update in increasing index order in successive sweeps. Each updated cut stays between its neighbors. The first update of a coordinate cannot decrease it, and every subsequent update is at least the previous one by monotonicity in both neighbors. The integer sum of all cuts is bounded. Eventually a whole sweep changes nothing, and all four differences belong to $\{0,1\}$ at the same time.
+
+In gap $(t_i,t_{i+1}]$ send letters at most $i$ to group $i$ and higher letters to group $i+1$. The initial gap goes wholly to group 1 and the final gap wholly to group 4. In group $i$ the $L_i$ earlier vertices all have rank at least $i$, and the $R_i$ later vertices all have rank at most $i$. Drop the surplus earlier vertex if needed, and pair the lists in opposite order. The result is a linear red nest. Groups 1 and 3 have disjoint interval supports, as do 2 and 4. Two linear nests on disjoint intervals, with successive lists $UU^R,VV^R$, become one cyclic nest when read as $(U^RV)(U^RV)^R$. Empty groups cause no difficulty.
+\end{proof}
+At order $kq+1$, the four largest rank classes retain at least $4(kq+1)/q>4k$ positions if $q\ge4$, padding empty classes if necessary. Relabel the four chosen ranks in the same order. Two nests of size at most $k-1$ could cover only $4k-4$ positions, contradicting Lemma~\ref{lem:four}. Thus the upper bound in the odd case of Theorem~\ref{thm:main} holds for $b\ge5$.
+\section{The four-vertex path}\label{sec:odd-four}
+A cyclic four-tuple contains a blue $\MP_4$ exactly when at least three of its perimeter edges are blue. Write $N(v)$ and $d(v)$ for the blue neighborhood and degree.
+\begin{lemma}\label{lem:near}
+In a coloring without a blue cyclic $\MP_4$, every blue edge $vw$ supplies red cliques of sizes at least $d(v)-1$ and $d(w)-1$ in two disjoint arcs.
+\end{lemma}
+\begin{proof}
+Read clockwise after $v$. If $d(v)\ge2$, let $p,z$ be its first and last blue neighbors and let $I=[p,z]$. A vertex $x$ strictly between $p$ and $z$ sends red to every distinct $y\in N(v)$. For $y$ before $x$, a blue $yx$ completes the path $z,v,y,x$; for $y$ after $x$, it completes $x,y,v,p$. Hence the only possible blue edge in $N(v)$ is $pz$. Dropping $p$ leaves the first red clique in $I$.
+
+No interior vertex of $I$ can be a blue neighbor of $w$. If $w$ is interior, its edges to $p$ and $z$ are red as well. If $w$ is an endpoint, only the other endpoint $u$ can be a blue neighbor of $w$ in $I$. In that exception $vu$ is a blue edge within $N(w)$, and the same neighborhood argument shows it is the only one. Dropping $u$ gives a red clique of order $d(w)-1$ outside $I$. Otherwise $N(w)$ is entirely outside $I$, and at most one deletion suffices. For $d(v)=1$ use the empty first clique and the same observation at $w$.
+\end{proof}
+Let $H$ be the largest red cyclic nesting depth. The two cliques yield interval nests and these combine cyclically, whence for every blue edge $vw$,
+\[
+ H\ge\left\lfloor\frac{d(v)-1}{2}\right\rfloor+
+       \left\lfloor\frac{d(w)-1}{2}\right\rfloor
+ \ge\frac{d(v)+d(w)-4}{2}.
+\]
+On $\mathbb Z/n\mathbb Z$, each class of edges $i+j\equiv s\pmod n$ is one cyclic nest: reflection $i\mapsto s-i$ pairs the two open semicircles in opposite order; fixed vertices give no edges \cite[Lemma~4.1]{dfmm}. Thus $|E_R|\le nH$, as in the extremal edge count of \cite[Proposition~3.2]{kpy}. If $n=3k+1$ and $H\le k-1$, the mean blue degree $\bar d=n-1-2|E_R|/n$ is at least $k+2$. The mean of $d(v)+d(w)$ over blue edges is $\sum_v d(v)^2/|E_B|\ge2\bar d$. A blue edge of at least that degree sum gives $H\ge k$, a contradiction.
+
+At $b=3$ take $n=2k+1$. Avoiding a blue path makes the blue graph a matching with at most $k$ edges. The $2k+1$ endpoint-sum classes are pairwise edge-disjoint $k$-nests; some class is all red. Together with the lower construction, this completes the odd case of Theorem~\ref{thm:main}.
+
+\input{four-uniform}
+\section{Even matching size and paths on at least five vertices}\label{sec:even-tail}
+Fix $m\ge2$, $k=2m$, $d=2m-1$, $q=b-1$ and $n=dq+2$. Throughout this section suppose a coloring at this order avoids both targets. Call a clockwise interval \emph{shallow} if its linear red nesting depth is at most $m-1$. All orders on an interval start at its indicated first vertex. A pair of disjoint intervals cannot both contain linear red $m$-nests, since the nests combine into a cyclic $2m$-nest. A blue path starting at the end of the numbering and finishing near the beginning is valid whenever its list stays within one clockwise turn.
+
+
+\subsection{Sliding a half-circle}
+\begin{lemma}\label{lem:balanced-even}
+There are two disjoint shallow clockwise intervals with sizes $\lfloor(n-1)/2\rfloor$ and $\lceil(n-1)/2\rceil$.
+\end{lemma}
+\begin{proof}
+Put $h=\lceil n/2\rceil$ and slide the interval $I_i=[i,i+h-1]$ once around the circle, with indices modulo $n$. If some $I_i$ has depth at least $m$ and $I_{i+1}$ is shallow, the complement of $I_i$ is shallow. The interval $I_i$ without $i$ is contained in $I_{i+1}$ and is shallow too. The two sizes are $n-h,h-1$. If every $I_i$ is shallow, take any disjoint intervals of these sizes. Otherwise every $I_i$ has depth at least $m$. At even order this would give two disjoint $m$-nests. At odd order every $(n-1)/2$-interval is the complement of an $I_i$ and is shallow, as required.
+\end{proof}
+
+
+
+\input{even-path-orders}
+\input{odd-path-orders}
+\input{five-uniform}
+Together with Theorem~\ref{thm:even-four-final} and the small parameters
+in Section 1, this completes the upper bound in Theorem~\ref{thm:main}.
+\input{critical}
+\section*{Contributions, AI assistance and verification}
+ProofFactory is the project name used for this draft. An accountable human author has not yet been designated. This manuscript was developed with AI assistance. OpenAI Codex
+developed the rank balancing, four-path neighborhood argument,
+interval proofs, triangle translation and degree transfer, drafted
+the text and built the verification programs. Claude supplied an
+independent three-edge proof, a forced-clique method and finite
+search software. Gemini developed an independent proof for the
+four-edge matching and a strict-open-side peeling framework. Those
+alternative approaches and their signed reports accompany the source.
+Separate AI audits confirmed the odd branch, earlier even ranges and
+the preceding complete $b\ge5$ result. Three project reviewers checked
+the new four-path argument. A subsequent separate Codex audit of the final four-path theorem found no mathematical gap and reproduced the release. Independent human verification and
+human authorship have not yet been recorded. The eventual author must
+verify each proof and rewrite it in their own words before submission,
+in accordance with the journal's AI policy and checklist
+\cite{ejcpolicy,ejccheck}.
+\begin{thebibliography}{9}
+\bibitem{basic} N. Bašić, I. Damnjanović, D. Stevanović and I. Stošić.
+\emph{Some results on small ordered and cyclic Ramsey numbers}. 2026.
+\href{https://arxiv.org/abs/2604.16188v1}{arXiv:2604.16188v1}.
+\bibitem{kpy} G. Kucheriya, J. Petr and J. Yan.
+\emph{New results on cyclic and ordered Ramsey numbers}. 2026.
+\href{https://arxiv.org/abs/2611.08375v1}{arXiv:2611.08375v1}.
+\bibitem{dd} I. Damnjanovi\'c and I. \DJ or\dj evi\'c.
+\emph{Computation of small reflective and dihedral Ramsey numbers}. 2026.
+\href{https://arxiv.org/abs/2607.06817v2}{arXiv:2607.06817v2}.
+\bibitem{dfmm} I. Damnjanović, D. Furmanov, J. A. Maccarello and J. Menet.
+\emph{On the cyclic and dihedral Ramsey numbers of separated caterpillars and nested matchings}. 2026.
+\href{https://arxiv.org/abs/2611.26896v1}{arXiv:2611.26896v1}.
+\bibitem{ejcpolicy} Electronic Journal of Combinatorics.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/about/index}{Artificial Intelligence Policy}, accessed 27 November 2026.
+\bibitem{ejccheck} Electronic Journal of Combinatorics.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/about/submissions}{Submission Preparation Checklist}, accessed 27 November 2026.
+\end{thebibliography}
+\appendix
+\input{final-reproduction}
+\end{document}

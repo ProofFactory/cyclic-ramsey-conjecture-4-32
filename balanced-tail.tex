@@ -1,0 +1,44 @@
+\section{A finite range for each even row}\label{sec:even-tail}
+Fix $m\ge3$, $k=2m$, $d=2m-1$, $q=b-1$ and $n=dq+2$. Throughout this section suppose a coloring at this order avoids both targets. Call a clockwise interval \emph{shallow} if its linear red nesting depth is at most $m-1$. All orders on an interval start at its indicated first vertex. A pair of disjoint intervals cannot both contain linear red $m$-nests, since the nests combine into a cyclic $2m$-nest. A blue path starting at the end of the numbering and finishing near the beginning is valid whenever its list stays within one clockwise turn.
+
+\input{anchor-gluing}
+
+\subsection{Sliding a half-circle}
+\begin{lemma}\label{lem:balanced-even}
+There are two disjoint shallow clockwise intervals with sizes $\lfloor(n-1)/2\rfloor$ and $\lceil(n-1)/2\rceil$.
+\end{lemma}
+\begin{proof}
+Put $h=\lceil n/2\rceil$ and slide the interval $I_i=[i,i+h-1]$ once around the circle, with indices modulo $n$. If some $I_i$ has depth at least $m$ and $I_{i+1}$ is shallow, the complement of $I_i$ is shallow. The interval $I_i$ without $i$ is contained in $I_{i+1}$ and is shallow too. The two sizes are $n-h,h-1$. If every $I_i$ is shallow, take any disjoint intervals of these sizes. Otherwise every $I_i$ has depth at least $m$. At even order this would give two disjoint $m$-nests. At odd order every $(n-1)/2$-interval is the complement of an $I_i$ and is shallow, as required.
+\end{proof}
+
+\begin{theorem}\label{thm:balanced-tail}
+The conjectured equality $\Rc(\NM_{4m},\MP_b)=(2m-1)(b-1)+2$ holds for $b\ge13$ when $m=3$ and $b\ge6m-6$ when $m\ge4$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:balanced-even}. Both intervals have at least $m$ vertices in the stated ranges. The two-join proof of Theorem~\ref{thm:shortcore} uses only their shallow depths, their cyclic order, and the sum $n-1$ of their sizes. It gives an $m$-nest at each join. If the top starting band lies strictly before the top ending band on both lists, these two nests are supported on disjoint intervals, a contradiction.
+
+On a list where this separation fails let $t$ be its maximum blue path order and $a\ge c$ its two band widths, each at most $m$. The splicing inequality in Theorem~\ref{thm:shortcore} gives $t\le a+c+2m-4$. In the direction of width $a$, the top $a-1$ levels together hold at most $m-1$ vertices. Among all levels at most two reach capacity $d$, by Theorem~\ref{thm:full-levels} and the median argument. The list therefore has size at most
+\[
+  (d-1)(t-a+1)+2+(m-1)
+  \ \le\ (d-1)(3m-3)+m+1=d(3m-4)+3 .
+\]
+For $m=3$, already $b=13$ gives smaller interval size $30>28$. For $m\ge4$, at $b=6m-6$ the smaller size is $d(3m-4)+m>d(3m-4)+3$. Both sizes only grow afterward. This contradiction gives the upper bound, and the published lower construction gives equality.
+\end{proof}
+
+\input{shell-tail}
+\input{height-two}
+
+\subsection{A consistency test for adjacent openings}
+At even host order $n=2h$, there are two shallow half intervals sharing exactly one endpoint, for $h\ge2$. If every half is shallow, use $[0,h-1]$ and $[h-1,2h-2]$. Otherwise a nonshallow half has shallow complement, so a nonshallow $I_i$ is followed, somewhere during one turn, by a shallow $I_{i+1}$. The complement of $I_i$ and $I_{i+1}$ are the required intervals.
+
+This observation propagates information between openings. Let $\mathcal{R}$ be any set of ordered pairs known to contain the two blue path maxima of every disjoint shallow $(h-1,h)$ interval pair in that order of sizes. If the two intersecting half intervals have maxima $p,s$, deleting the shared endpoint from either one lowers its maximum by zero or one: a longest path using the endpoint can drop that one vertex. Thus
+\[
+ (p-\epsilon,s)\in\mathcal R,\qquad(s-\eta,p)\in\mathcal R
+ \qquad\text{for some }\epsilon,\eta\in\{0,1\}.
+\]
+An empty set of compatible pairs rules out the coloring. This criterion tests both deletions at the same physical vertex. The following application gives a value below the general threshold.
+\input{eleven}
+\input{cyclic-bands}
+\input{eight}
+\input{nine}
+\input{thirteen}

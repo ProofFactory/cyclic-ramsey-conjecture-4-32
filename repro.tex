@@ -1,0 +1,58 @@
+\section{Finite verification}\label{app:finite-verification}
+
+The accompanying directory \texttt{appendix/} contains a standalone Python
+verifier and the input and proof for the finite upper bound
+$R_{\mathrm{cyc}}(NM_8,MP_4)\le 11$. Run
+\texttt{python3 -B verify.py} in that directory.
+The verifier reconstructs all $4\binom{11}{8}+4\binom{11}{4}=1{,}980$
+forbidden-pattern clauses and checks them against the input.
+It then checks 63 reverse unit propagation steps, using 1,109 listed
+premises and concluding with the empty clause. The two data files have
+a combined size of 31,897 bytes. Their SHA-256 digests and the expected
+output are in \texttt{appendix/README.md}.
+
+The same script tests the balanced-rank construction on 6,517 words,
+the separated-neighborhood construction on 3,558 path-free graphs,
+and the peeling equivalence on 32,894 graph inputs. These finite tests
+supplement the general mathematical proofs.
+
+\paragraph{Original target and critical colorings.} In \texttt{appendix/target28/}, run \mbox{\texttt{python3 -B check.py}} for an additional certificate of the upper bound 28. Its mathematical premise is the four-clique rank argument. The checker validates the template clauses, all 20,475 four-subsets in 735 rotation classes, and 736 RUP additions concluding with the empty clause. It checks all 296,010 six-subsets of the lower coloring and computes maximum blue path order nine over all 27 openings. The same directory includes the generator. In \texttt{appendix/}, \texttt{python3 -B check\_small\_critical.py} reproduces the three, one and one labeled critical colorings at $b=3,4,5$.
+
+\paragraph{Independent audit.} The source bundle includes the signed independent mathematical report and its original small replay archive under \texttt{reviews/}. Its independent checkers tested 5,592,405 four-letter words and, at order nine, all 16,273,912 labeled blue graphs without a cyclic four-vertex path. The archive records the exact proof snapshot, hashes, bounds and commands. The odd theorem itself has a mathematical proof for every parameter.
+
+\paragraph{New even-branch reductions.} The local checker
+\texttt{appendix/check\_even.py} verifies 30,452 exceptional threshold profiles
+and 3,618 concrete orders. For a four-vertex short block, two paired paths
+and singleton extreme classes, it checks 2,359,296 endpoint configurations.
+Of these, 2,244,608 have the disjoint red nests, and each remaining case
+has the required blue path closure. These bounded checks complement the
+general proofs of Theorems~\ref{thm:shortcore} and~\ref{thm:one-short-side}.
+
+\paragraph{Full ranks and neighboring openings.} From the top directory of
+the source archive, \texttt{python3 -B replay.py} also verifies the
+antichain transversal identity on 1,099 ordered graph inputs, the
+interleaving example through $m=12$, and the construction of balanced
+intervals on 7,232 graph inputs. The selected-witness checker tests 72,072 ordered configurations and verifies the two parity bounds on 11,809 parameter choices through $m=100$. The mathematical proof of Theorem~\ref{thm:trimmed-tail} covers all $m$. Historical checks also reproduce the earlier shell arithmetic and neighboring-half obstructions. Their full derivations remain in the source distribution, including the optional earlier exposition in \texttt{balanced-tail.tex}. The signed independent audit under \texttt{reviews/} concerns the earlier manuscript.
+
+For the boundary $p=2,E=0,m=3,b=5$, the default replay also runs the supplemental height-three checker. It verifies the 16 short memberships, 16,632 individual rank words and 400 ordered word pairs described in Section~\ref{sec:height-two}. It checks each of the four forced edges of the surviving blue five-path against its explicit red-nest witness.
+
+\paragraph{The 37-vertex certificate.} A standalone checker in the verification appendix validates the supplemental proof. Its 3,676 input clauses use only interval-depth and path-height thresholds. The checker verifies their mathematical interpretation, including disjointness and the compulsory red joins, then checks 1,116 ordered reverse unit propagation steps with 17,312 premises through the empty clause. The signed input audit in that directory gives individual clause counts and the two input digests. This certificate supplements Theorem~\ref{thm:eight-sign}, whose proof is analytic. The separate explicit 37-vertex example in the notes demonstrates why checking only the old near-total band inequalities misses some blue paths.
+
+\paragraph{The six-edge row.} From the standalone source directory,
+\texttt{python3 -B replay.py} also checks the upper bound 22 by
+validating the semantics of all 9,524 axioms and 3,996 proof additions.
+The supplemental ordered 13-vertex lemma uses 3,719 clauses and 506
+additions and yields the upper bound 27. The 30-vertex restriction of a
+hypothetical coloring on 32 uses 69,011 necessary clauses and 18,997
+checked additions. All three upper bounds also have analytic proofs. The proof at every $b\ge6$ depends on
+the balanced or unequal intervals and ordered early-witness lemma.
+The signed round-seven audit is included with the source. It
+identifies its reviewed version by hash.
+
+The script \texttt{appendix/four/replay.py} checks both four-path
+certificates. The 29-vertex replay peaked at 34,160 KiB resident. The five short lower colorings are
+also checked at every opening for both actual path and nesting
+maxima. All proof files and default checkers are in the standalone
+source archive. The two translated-window inductions at $b=5$ are
+checked symbolically in the text and signed supplement, with a separate
+endpoint arithmetic replay through $m=1000$.

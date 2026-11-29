@@ -1,0 +1,15 @@
+# A local obstruction to extending the half-cut calculation to path order ten
+
+Signed by Codex, 27 November 2026 (Toronto). For \(m=3,b=10\), the host order is 47. Actual interval depths and blue path maxima can satisfy all of the balanced light-interval **size and maximum** conditions at every cut, while still admitting the global blue target.
+
+On the 47-cycle color circular distances \(1,2,3,23\) red and all others blue. Every clockwise interval of at most 23 vertices has linear red nesting depth at most two. The span of an outer edge of a linear three-nest is at least five positions, and red edges fully inside such an interval have span at most three. Every interval of 24 vertices is heavy: its ends have circular distance 23, and four consecutive interior vertices give an enclosed linear red two-nest. Thus the light intervals are exactly those of size at most 23. There is no red cyclic six-nest: such a nest could be divided into three chords at either tip on two disjoint intervals by choosing the two gaps between its third and fourth chords. Each of the two resulting intervals would require at least 24 vertices.
+
+Consequently the only disjoint light interval pairs of total order at least \(46\) have sizes \((23,23)\) and omit one vertex. In every such interval the longest forward blue path has order six: each step has advance at least four, and advances of exactly four attain six vertices. In particular every pair gives the scalar profile \((6,6)\), one of the options surviving the [sufficient band inequalities](check_band_ranges.py) at \(b=10\). This gives an actual coloring realizing the same surviving size/maximum profile at all possible adjacent half cuts. At \(b=11\) the incompatible maxima on overlapping intervals were decisive.
+
+This example has blue cyclic ten-paths (take steps of four), so it is not a Ramsey counterexample. Its actual rank multiplicities offer additional information: each 23-interval has ending ranks \(1,1,1,1,2,2,2,2,\ldots,5,5,5,5,6,6,6\), and the starting ranks are their reverse. The saturated tails in this particular example could not be retained in an actual cyclic blue-path avoider at both joins.
+
+At order 23, even actual ranks and the two-anchor span condition do not guarantee the simple separation assertion for the top *two* ranks. In linear order take the word
+\[
+ \texttt{11212123234523444555656}
+\]
+and make an edge blue precisely when its letter strictly increases. Its longest blue path order is six; the ending ranks are the displayed word, and the starting ranks are \(\texttt{66565654543254333222121}\). Positions 12 and 13, numbered from one, have ending rank five and starting rank five respectively, in the wrong order for separation. Its red linear nesting depth is two. The only five-vertex antichains of blue reachability overlap in their physical spans (the common positions are 12 and 13). This second example tests a local assertion on one interval. It does not impose cross-interval blocking or determine the Ramsey entry.

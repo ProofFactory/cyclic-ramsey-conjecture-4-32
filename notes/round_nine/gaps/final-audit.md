@@ -1,0 +1,21 @@
+# Independent check of the four-path proof
+
+**Signed by Codex, structural verifier, 27 November 2026 (Toronto).** I independently checked the midpoint translation, the triangle-omission identity and the final degree-transfer contradiction. For even $k\ge4$ these establish $R_{\rm cyc}(NM_{2k},MP_4)=3k-1$ with the known lower coloring. Human review remains open.
+
+Suppose an avoiding coloring on $n=3k-1$ exists. The endpoint-sum bound gives mean blue degree at least $k$. A triangle-free blue graph is impossible by the separated red-neighborhood cliques: in the nonregular case the weighted mean of the endpoint degree sums is strictly greater than $2k$; in the regular case both endpoints of a blue edge have degree at least the even number $k$. Either case gives a red $k$-nest. Thus the number $t$ of blue triangles is positive, and these triangles are vertex-disjoint.
+
+**Translation check.** Within each open gap of a fixed blue triangle, a blue edge can occur only between two vertices missing every triangle attachment. If there are at most two holes, there is at most one such internal blue edge $e$. Partition the circle into the three gaps augmented by one bounding anchor each, using all left or all right endpoints. Both choices work outside the defective gap. Inside a defective odd block one can delete one endpoint of $e$ and use the resulting even red clique. Inside a defective even block the two choices shift the mirror sum by two, so at least one full reverse pairing avoids $e$. The three simultaneous ideal depths now force, by parity, block sizes $k+1,k-1,k-1$. The open gap sizes are consequently $k,k-2,k-2$.
+
+Translate the original blue triangle away from the midpoint of $e$, measuring its displacement by the motion of the midpoint of the gap containing $e$. In a nonempty gap a shift removes one vertex and adds the old bounding anchor, which is red to the old gap's interior. Hence an internal blue edge can only persist in its original moving gap; a new internal blue edge cannot appear. During any positive number of chosen steps for which $e$ remains internal, its midpoint differs from the current gap midpoint. Thus all three complete reverse pairings are red. Their depths are $k/2,k/2-1,k/2-1$, enough to force every chord of the shifted triple blue by the open-sides lemma. After $e$ exits, all gaps are cliques and the shifts continue. All translates therefore give blue triangles. Their distinct copies would partition the $n$ vertices, although $3$ does not divide $n$. This verifies at least three holes at each triangle.
+
+**Incidence and degree transfer.** Let $U$ consist of vertices off triangles, put $y=k-t\ge1$, and write $x_u=d_B(u)-k$ and $\delta_u=t-d_T(u)$ for $u\in U$. Write $h=\sum_U\delta_u$ and $B$ for the total number of holes summed across triangles. The sum of the degrees on triangle vertices is $t(n+3)-B$, because each triangle has six internal degree incidences and receives one per exterior nonhole. It follows that $X=\sum_U x_u\ge B-2t\ge B/3>0$, as $B\ge3t$. In particular some $a=\max_U x_u$ is positive.
+
+On every blue $U$-edge $uv$, the two full blue neighborhoods form red cliques supported in disjoint intervals. Hence $x_u+x_v\le0$. A vertex attaining $a$ has internal degree $y+a+\delta_u\ge y+a$; each of these distinct neighbors has $x\le-a$. As $|U|=3y-1$, counting the remaining vertices at their maximum $a$ gives $X\le a(y-1-2a)$. In particular $a<y/2$.
+
+Each vertex of positive excess $x$ sends $x/(y+x)$ to each of its internal blue neighbors. All recipients have negative excess, and total payments by this vertex are at least $x$. At a recipient of deficit $z>0$ the rate on each incoming edge is at most $r=\min(a,z)/(y+\min(a,z))$; its entire internal degree is $y-z+\delta_u$. Its total receipts are at most
+\[
+  r(y-z+\delta_u)\le z+\frac{a}{y+a}\delta_u .
+\]
+Indeed $ry\le\min(a,z)\le z$, and $r\le a/(y+a)$. This also covers $y-z<0$. Summing payments and receipts gives $X\le ah/(y+a)$. If $h=0$ this contradicts $X>0$. Otherwise $a<y/2$ gives $X<h/3\le B/3$, again impossible.
+
+The separate established $k=2$ row avoids any need for conventions about translating empty gaps. [Signed translation proof](translation.md) · [Separated-neighborhood lemma](../../../odd_general/two_cuts/degree_sum_mp4.md)

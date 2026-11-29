@@ -1,0 +1,9 @@
+# Unequal intervals and every odd path order at least seven
+
+Signed by Codex, 2026-11-27. The research lead and independent kernel reviewer derived the unequal-window argument independently. This note records the direct block-propagation form supplied by the kernel reviewer and independently checked here.
+
+Put $d=2m-1$, $b=2t+1\ge7$, $n=2dt+2$, $S=d(t-1)+m$ and $H=dt+m$. An avoiding coloring cannot contain two disjoint heavy intervals (each carrying a linear red $m$-nest). If there is any shallow $H$-interval, there is a disjoint shallow pair of lengths $S,H$. If all $H$-intervals are shallow this is immediate. Otherwise take a heavy $H$-interval followed by a shallow one shifted one step clockwise. The first interval's complement has length $S+1$ and is shallow. Its first vertex is the last vertex of the second $H$-interval, so deleting it leaves a disjoint shallow $S$-interval. On the pair of shallow lists the early-witness lemma gives $m$ starts before $m$ ends of paths of orders $t$ and $t+1$. Their two joins produce disjoint red $m$-nests.
+
+If every $H$-interval is heavy, every $(S+1)$-interval is shallow, as is every interval of length at most $2d\le S+1$. Use $b$ consecutive blocks of sizes $m,d,\ldots,d,m$, totaling $n-1$. From the $m$ reachable path ends in an earlier block, at most $m-1$ vertices of the next block can be unreachable: otherwise a linear red $m$-nest lies in their two-block union of at most $2d$ vertices. This leaves at least $m$ reachable vertices in every interior block and at least one in the final block, giving a blue $b$-path. The established lower coloring gives the claimed exact number.
+
+The insert `manuscript/odd-path-orders.tex` includes the two-parity corollary for every $m\ge3$, $b\ge6$. It follows from `manuscript/even-path-orders.tex` and the argument above. The earlier asymmetric position bounds and local refutations are supplementary.

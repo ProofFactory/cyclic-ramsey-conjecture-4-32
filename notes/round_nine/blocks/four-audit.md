@@ -1,0 +1,34 @@
+# Independent audit of the four-path upper bound
+
+**Signed by Codex, 2026-11-28 UTC.** For even $k=2m\ge4$, the triangle translation and degree argument proves $R_{\mathrm{cyc}}(NM_{2k},MP_4)=3k-1$. This audit uses no finite certificate. The lower coloring is the previously established even construction.
+
+## The holes and the translating triangle
+
+Number the $n=3k-1$ positions clockwise. A cyclic blue four-path is precisely three perimeter edges on four points. For a triangle $a,b,c$ and $a<x<b$, the edges $bc,ca$ are blue, so $ax,xb$ are red. Thus $x$ can meet only $c$ in blue. If it does, its edges to all other points $y$ in this gap are red. For $x<y$, the ordered path $b,c,x,y$ would otherwise be blue; for $y<x$ use $y,x,c,a$. The four points are distinct in both cases. Consequently every internal blue edge in a triangle gap uses two holes, meaning vertices with no blue attachment to the triangle. Distinct triangles have no common vertex: if $v,p,q$ are a triangle, another neighbor of $v$ lies in the open gap $(p,q)$ opposite $v$. Two blue neighbors of $v$ joined to each other must therefore be its first and last neighbors in the circular list from $v$.
+
+Suppose a triangle has at most two holes. Across its three gaps there is at most one internal blue edge $uv$. Lift a gap to consecutive positions $(a,b)$ in integer coordinates. Assign every gap its left anchor or, globally instead, its right anchor. This partitions the circle into three intervals of respective orders $n_i$. In the block containing $uv$, an odd order $2h+1$ gives a red $h$-nest by deleting one endpoint of the only blue edge. At even order the mirror-pair position sums in the two possible block choices are $a+b-1$ and $a+b+1$. At most one equals $u+v$. Thus one partition attains the ideal depth $d_i=\lfloor n_i/2\rfloor$ in every block. This also holds if there is no internal blue edge. Two disjoint such nests combine, giving $d_i+d_j\le2m-1$ for all pairs. Summing gives $\sum d_i\le3m-2$. Since $\sum n_i=6m-1$, precisely three of the $n_i$ are odd and $\sum d_i=3m-2$. Each $d_i$ is at least $m-1$, so their sizes are $m,m-1,m-1$. The OPEN gap sizes are therefore $2m,2m-2,2m-2$.
+
+Translate all triangle anchors by one position in the direction moving the midpoint of the defective gap away from $(u+v)/2$, choosing either direction if equal or if there is no edge. In the clockwise case the new gap consists of the old gap without its first point, plus the old right anchor. The latter sends only red to all old gap points. Thus the new open gaps have at most the same internal blue edge, in the same surviving gap. As long as that edge remains, lift the gap along the shifts: its mirror-pair sum after $s$ steps is $a+b+2s$, never $u+v$ for $s\ge1$. In the reversed case the sum decreases by $2s$. The lifts are unambiguous while the edge stays in the gap since its length is strictly less than $n$. Once the last possible blue edge disappears, none can arise if translation continues. Every new gap therefore has a perfect red mirror matching.
+
+For an edge of the new triangle its single-gap side and its opposite side permit disjoint linear red nests of sizes $m,m-1$ in some order: use the large gap on its own side and one of the small gaps on the other side. In clockwise order the two endpoints and the two nests read $e,PP^R,e,QQ^R$. Cutting inside $PP^R$ gives a single cyclic nest of size $|P|+1+|Q|=2m$ if the edge $e$ is red. Hence every edge of the new triangle is blue and the argument iterates. Its translates cover every one of the $n$ vertices, whereas distinct blue triangles are disjoint and $n\equiv2\pmod3$. This contradiction proves that EVERY triangle has at least three holes.
+
+## Endpoint sum and charges
+
+Each class $i+j$ modulo $n$ is a cyclic nested matching by reflection, so contains at most $k-1$ red edges under avoidance. Thus the mean blue degree is at least $n-1-2(k-1)=k$. For a blue edge $vw$ whose endpoints are both in no triangle, the full neighborhoods of $v,w$ are red cliques in disjoint arcs. Indeed the neighbor span of $v$ in the order starting just after $v$ is red-complete among its neighbors, and its interior points are red to every neighbor other than themselves, by the four-path test used above. An endpoint neighbor $w$ likewise has no blue neighbor at the opposite endpoint, as that would make a triangle through $v$. Therefore $N(w)$ is in the complementary arc. The degree-one case uses the singleton span. Each clique contributes half its order rounded down. Thus $d(v)+d(w)\le 2k$: a larger sum gives at least $k$ red nested pairs.
+
+If there is no triangle and the graph is regular, its degree is at least the even integer $k$, giving $k$ red pairs at any edge. If nonregular, the average degree sum across edges is $\sum d(v)^2/|E|>2\overline d\ge2k$ by strict variance. Some edge then violates the last bound. Mean degree ensures there are edges.
+
+Suppose now there are $t>0$ triangles, and write $U$ for the remaining vertices and $y=k-t$. Triangle disjointness gives $y\ge1$ and $|U|=3y-1$. For $u\in U$ write $x_u=d(u)-k$, $\delta_u=t-|N(u)\setminus U|\ge0$, $h=\sum\delta_u$. Between two triangles at most three bridges are possible, since each vertex can attach to at most one vertex of the other. Write $g$ for total deficit from three over unordered triangle pairs. The total holes over all triangles is $B=h+2g$, since each intertriangle omission counts once at each triangle and each omitted normal attachment counts once. The geometric argument gives $B\ge3t$. Triangle-anchor degrees sum to $t(n+3)-B$: each triangle contributes six internal incidences and $n-3$ possible exterior neighbors, less its holes. The mean-degree bound gives
+\[
+ X=\sum_{u\in U}x_u\ge B-2t\ge B/3>0 .
+\]
+
+Choose a vertex of maximal excess $a>0$ in $U$. Its normal degree is $y+a+\delta_u\ge y+a$. Every such neighbor has excess at most $-a$ by the edge degree-sum inequality; every other normal has excess at most $a$. Thus
+\[
+ 0<X\le a\big[(3y-1)-(y+a)-(y+a)\big]=a(y-1-2a).
+\]
+In particular $a<y/2$. A positive normal sends $x/(y+x)$ on each of its normal edges and hence sends at least $x$ in total. All recipients are negative. A recipient of deficit $z=-x_v>0$ can receive from a neighbor with excess at most $p=\min(a,z)$, so each incoming rate is at most $w=p/(y+p)$. Its total receipt is at most $w(y-z+\delta_v)\le z+[a/(y+a)]\delta_v$. For $y-z\ge0$, use $w\le z/(y+z)$; for $y-z<0$ the first term is nonpositive. Summing over negative normals and subtracting their total deficits yields
+\[
+ X\le \frac{a}{y+a}h .
+\]
+If $h=0$ this contradicts $X>0$. If $h>0$, the right side is strictly less than $h/3\le B/3$. This also contradicts the displayed lower bound. Thus an avoiding coloring cannot exist. The case of no positive normal cannot arise once $t>0$, as $X>0$.

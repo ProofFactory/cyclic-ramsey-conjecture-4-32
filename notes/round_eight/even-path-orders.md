@@ -1,0 +1,7 @@
+# Every even path order at least six
+
+Signed by Codex, 2026-11-27. The matching-size-six local lemma was first obtained by the finite refutation in `six-local.md`. The independent kernel reviewer identified the elementary nonsink argument for path order six. Replacing nonsinks with starting ranks in a suffix gives the following uniform proof for all even path orders at least six.
+
+Let $m\ge3$, $F\ge3$, $d=2m-1$ and $L=d(F-1)+m$. In any linear list of $L$ vertices without a red linear $m$-nest, the suffix after the first $d$ positions has $d(F-2)+m$ vertices. Its first $F-2$ starting-rank levels have at most $d$ vertices apiece. At least $m$ suffix vertices consequently start increasing blue $(F-1)$-paths. Any vertex in the first $d$ positions that fails to start a blue $F$-path is red to all these vertices. There cannot be $m$ such failures. Therefore at least $m$ starts occur in those first $d$ positions. By reversal the last $d$ positions contain at least $m$ ends. The two blocks are disjoint since $F\ge3$.
+
+At $n=d(2F-1)+2$, both balanced light lists have this order $L$. At each join their chosen $F$-ends and $F$-starts force a red $m$-nest in a separate arc. Hence $R_{\rm cyc}(NM_{4m},MP_{2F})=d(2F-1)+2$. The manuscript insert is `manuscript/even-path-orders.tex`; its proof uses neither finite computation nor the two-full-antichain theorem. In particular $R_{\rm cyc}(NM_{12},MP_6)=27$ and $R_{\rm cyc}(NM_{16},MP_8)=51$. The earlier local SAT certificate and position-bound calculations are supplementary checks.

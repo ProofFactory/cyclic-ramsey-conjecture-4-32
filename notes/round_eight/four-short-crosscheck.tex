@@ -1,0 +1,41 @@
+\subsection{A necessary triangle at path order four}\label{sec:triangle-four}
+\begin{proposition}\label{prop:short-triangle}
+Let $k=2m\ge4$. A hypothetical avoiding coloring for
+$(\NM_{2k},\MP_4)$ at order $3k-1$ contains a blue triangle.
+Distinct blue triangles are vertex-disjoint. Put $a(v)=\deg_B(v)$,
+let $T$ be their union and put $D=\sum_v(a(v)-k)$. Then $D\ge0$ and
+\[
+ \sum_v(a(v)-k)^2+kD+
+     \sum_{v\notin T,\ a(v)\ {\rm even}}a(v)
+ \ \le\ \sum_{v\in T,\ a(v)\ {\rm even}}a(v).
+\]
+\end{proposition}
+\begin{proof}
+Write $H$ for the red cyclic nesting depth. Since each of the $3k-1$
+endpoint-sum classes contributes at most $H\le k-1$ red edges,
+the average blue degree is at least $k$. By the proof of
+Lemma~\ref{lem:near} at most one blue edge lies among the neighbors
+of each vertex. Thus distinct blue triangles are vertex-disjoint.
+For any blue edge $vw$ that proof supplies red cliques in disjoint
+arcs of sizes $a(v)-{\bf 1}_{v\in T}$ and $a(w)-{\bf 1}_{w\in T}$.
+Indeed, the only shared-neighbor exception requires a triangle on
+$vw$, in which case the indicated single deletion on each side already
+suffices. If an endpoint is outside $T$ its entire neighborhood is
+a red clique in the assigned arc. This includes degree one, where the
+singleton and the other clique lie in disjoint arcs.
+Set $p(v)=2\lfloor(a(v)-{\bf 1}_{v\in T})/2\rfloor$.
+Gluing the two clique nests gives $p(v)+p(w)\le 2k-2$.
+Sum over blue edges to obtain
+$\sum_v a(v)p(v)\le (k-1)\sum_v a(v)$.
+For odd degrees $a-p=1$, and for even degrees $a-p=2{\bf 1}_{v\in T}$.
+Rearranging gives the displayed inequality. If $T$ is empty, all terms
+on the left must vanish. The first forces every degree to be $k$ and
+the last is then $k(3k-1)>0$, since $k$ is even.
+\end{proof}
+
+If there is exactly one blue triangle, its three degrees sum to at
+most $n+3$: a fourth vertex between two triangle vertices must be red
+to both, as either blue edge completes a four-path. Each vertex off
+the triangle contributes at least one on the left, apart from $kD$.
+Thus $kD\le(n+3)-(n-3)=6$. Since $D$ is even and $k\ge4$, we obtain
+$D=0$. Every endpoint-sum class must then have exactly $k-1$ red edges.

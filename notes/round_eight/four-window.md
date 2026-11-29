@@ -1,0 +1,11 @@
+# A shared-center obstruction at path order four
+
+Signed by Codex, 2026-11-27. The balanced light lists at $b=4$ have $3m-1$ vertices. For every **even** $m\ge4$, there exists a linearly ordered coloring of this size with no red linear $m$-nest and no blue cyclic four-path in which $m$ starts of blue edges cannot strictly precede $m$ ends of blue edges.
+
+Take $m/2$ vertices on either side of a consecutive middle block of $2m-1$ vertices. All outside vertices are universal red. Inside the middle block, color an edge blue exactly when its increasing linear difference is at least $m-1$. In a choice of $2m$ vertices the middle $m$ positions lie inside that block, since at most $m/2$ chosen positions can occur on either exterior side. Their mirror pairs, if all red, would form a red $m/2$-nest inside the block. Its outer chord has linear difference at least $m-1$ and is blue, a contradiction.
+
+For four chosen vertices in the middle block, a cyclic blue four-path uses three of the four cyclic perimeter edges. If it uses all three forward gaps, their total is at least $3(m-1)>2m-2$. If it uses the perimeter edge across the cut, the other two forward edges already require two gaps of at least $m-1$, and the third positive gap makes the span exceed $2m-2$. No outside vertex has a blue incident edge. Numbering the core from 1 to $2m-1$, the possible starts of blue edges are precisely its first $m$ positions, and the possible ends precisely its last $m$. Both sets include the central position.
+
+This refutes the proposed local extension on an infinite subset of even matching sizes, not the global Ramsey formula. In fact the first and last $2m-1$ positions of every shallow list of length $3m-1$ still contain $m$ starts and $m$ ends by the prefix argument with $F=2$; the blocks now overlap. A global proof must contend with this genuine overlap.
+
+If the cyclic four-path condition is dropped altogether, a uniform shorter construction works for all $m\ge2$: use $m-1$ universal-red vertices at either end and a central blue clique on $m+1$ vertices. Any choice of $2m$ has its innermost pair in that clique. Its $m$ possible starts and $m$ possible ends cannot be strictly separated. For $m\ge3$ it contains a cyclic blue four-path.
